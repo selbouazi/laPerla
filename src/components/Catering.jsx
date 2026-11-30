@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { AnimatePresence, m } from 'motion/react';
 import { business, images, waLink } from '../content.js';
 import { Eyebrow, Icon, Photo, Reveal, Sprig, WhatsAppIcon } from './ui.jsx';
 
@@ -17,13 +18,26 @@ function Kinds({ tx }) {
       <ul className="mt-12 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-5">
         {c.kinds.map(([title, text], i) => (
           <Reveal as="li" key={title} delay={i * 0.06} className={i === 0 ? 'col-span-2 lg:col-span-1' : ''}>
-            <div className={`overflow-hidden bg-paper ring-1 ring-line ${i % 2 === 0 ? 'arch' : 'rounded-[1.25rem]'}`}>
-              <div className={i === 0 ? 'aspect-[16/10] lg:aspect-[3/4]' : 'aspect-[3/4]'}>
-                <Photo name={images.kinds[i]} alt={c.kindAlts[i]} sizes="(min-width: 1024px) 19vw, (min-width: 640px) 45vw, 46vw" />
+            <a href="#presupuesto" className="group block rounded-[1.25rem]">
+              <div
+                className={`relative overflow-hidden bg-paper ring-1 ring-line transition duration-500 ease-out group-hover:shadow-[0_24px_40px_-22px_rgb(46_29_20/0.55)] motion-safe:group-hover:-translate-y-1.5 ${i % 2 === 0 ? 'arch' : 'rounded-[1.25rem]'}`}
+              >
+                <div className={i === 0 ? 'aspect-[16/10] lg:aspect-[3/4]' : 'aspect-[3/4]'}>
+                  <Photo
+                    name={images.kinds[i]}
+                    alt={c.kindAlts[i]}
+                    sizes="(min-width: 1024px) 19vw, (min-width: 640px) 45vw, 46vw"
+                    className="transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.07]"
+                  />
+                </div>
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </div>
-            </div>
-            <h3 className="mt-4 font-display text-2xl font-medium leading-tight">{title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-cocoa">{text}</p>
+              <h3 className="mt-4 inline-flex items-center gap-2 font-display text-2xl font-medium leading-tight transition-colors duration-300 group-hover:text-terracotta">
+                {title}
+                <Icon name="arrow" className="h-4 w-4 opacity-0 transition duration-300 group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:group-hover:translate-x-0 rtl:-scale-x-100" />
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-cocoa">{text}</p>
+            </a>
           </Reveal>
         ))}
       </ul>
@@ -31,8 +45,100 @@ function Kinds({ tx }) {
   );
 }
 
+/** Visor de fotos a pantalla completa (dialog nativo: Esc y foco atrapado de serie). */
+function Lightbox({ tx, index, setIndex }) {
+  const c = tx.catering;
+  const ref = useRef(null);
+  const touch = useRef(null);
+  const total = images.catering.length;
+  const open = index !== null;
+  const go = useCallback((d) => setIndex((i) => (i + d + total) % total), [setIndex, total]);
+
+  useEffect(() => {
+    const dlg = ref.current;
+    if (!dlg) return;
+    if (open && !dlg.open) dlg.showModal();
+    if (!open && dlg.open) dlg.close();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      const rtl = document.documentElement.dir === 'rtl';
+      if (e.key === 'ArrowRight') go(rtl ? -1 : 1);
+      if (e.key === 'ArrowLeft') go(rtl ? 1 : -1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, go]);
+
+  const img = open ? images.catering[index] : null;
+  const closeOnBackdrop = (e) => { if (e.target === e.currentTarget) setIndex(null); };
+  const roundBtn = 'z-10 flex h-12 w-12 items-center justify-center rounded-full bg-cream/90 text-espresso shadow-lg transition duration-300 hover:bg-cream';
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label={c.galleryTitle}
+      onClose={() => setIndex(null)}
+      onClick={closeOnBackdrop}
+      className="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-espresso/90 backdrop:backdrop-blur-sm"
+    >
+      {open && (
+        <div
+          className="relative flex h-full w-full flex-col items-center justify-center gap-4 p-4 sm:p-10"
+          onClick={closeOnBackdrop}
+          onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touch.current === null) return;
+            const dx = e.changedTouches[0].clientX - touch.current;
+            const rtl = document.documentElement.dir === 'rtl';
+            if (Math.abs(dx) > 50) go((dx < 0) !== rtl ? 1 : -1);
+            touch.current = null;
+          }}
+        >
+          <button type="button" onClick={() => setIndex(null)} aria-label={c.close} className={`absolute end-4 top-4 ${roundBtn} motion-safe:hover:rotate-90`}>
+            <Icon name="close" />
+          </button>
+          <button type="button" onClick={() => go(-1)} aria-label={c.prev} className={`absolute start-3 top-1/2 -translate-y-1/2 sm:start-6 ${roundBtn}`}>
+            <Icon name="chevron" className="h-6 w-6 -scale-x-100 rtl:scale-x-100" />
+          </button>
+          <button type="button" onClick={() => go(1)} aria-label={c.next} className={`absolute end-3 top-1/2 -translate-y-1/2 sm:end-6 ${roundBtn}`}>
+            <Icon name="chevron" className="h-6 w-6 rtl:-scale-x-100" />
+          </button>
+          <AnimatePresence mode="wait">
+            <m.img
+              key={img}
+              src={`/img/${img}-1200.webp`}
+              srcSet={`/img/${img}-800.webp 800w, /img/${img}-1200.webp 1200w`}
+              sizes="(min-width: 1024px) 70vw, 100vw"
+              alt={c.alts[index]}
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="max-h-[78vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+            />
+          </AnimatePresence>
+          <p className="max-w-xl text-center text-sm text-cream/90">
+            {c.alts[index]} <span className="tabular text-cream/70">· {index + 1} {c.of} {total}</span>
+          </p>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
 function Gallery({ tx }) {
   const c = tx.catering;
+  const [index, setIndex] = useState(null);
+  const lastTrigger = useRef(null);
+  const setIdx = useCallback((v) => {
+    setIndex(v);
+    // Al cerrar, devolvemos el foco a la foto que se abrió
+    if (v === null) requestAnimationFrame(() => lastTrigger.current?.focus());
+  }, []);
+
   return (
     <section aria-labelledby="galeria-titulo" className="bg-paper py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -42,14 +148,27 @@ function Gallery({ tx }) {
         </Reveal>
         <div className="mt-10 columns-2 gap-4 sm:gap-5 lg:columns-4">
           {images.catering.map((img, i) => (
-            <Reveal key={img} delay={(i % 4) * 0.05} className="mb-4 break-inside-avoid overflow-hidden rounded-[1.25rem] ring-1 ring-line sm:mb-5">
-              <div className={i % 3 === 0 ? 'aspect-[4/5]' : i % 3 === 1 ? 'aspect-[3/4]' : 'aspect-square'}>
-                <Photo name={img} alt={c.alts[i]} sizes="(min-width: 1024px) 23vw, 46vw" />
-              </div>
+            <Reveal key={img} delay={(i % 4) * 0.05} className="mb-4 break-inside-avoid sm:mb-5">
+              <button
+                type="button"
+                onClick={(e) => { lastTrigger.current = e.currentTarget; setIndex(i); }}
+                aria-label={`${c.zoom}: ${c.alts[i]}`}
+                className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[1.25rem] ring-1 ring-line transition duration-500 ease-out hover:shadow-[0_24px_40px_-22px_rgb(46_29_20/0.6)] motion-safe:hover:-translate-y-1"
+              >
+                <div className={i % 3 === 0 ? 'aspect-[4/5]' : i % 3 === 1 ? 'aspect-[3/4]' : 'aspect-square'}>
+                  <Photo name={img} alt="" sizes="(min-width: 1024px) 23vw, 46vw" className="transition-transform duration-700 ease-out motion-safe:group-hover:scale-110" />
+                </div>
+                <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-espresso/0 transition-colors duration-500 group-hover:bg-espresso/25">
+                  <span className="flex h-12 w-12 scale-75 items-center justify-center rounded-full bg-cream/95 text-espresso opacity-0 shadow-lg transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
+                    <Icon name="zoom" className="h-5 w-5" />
+                  </span>
+                </span>
+              </button>
             </Reveal>
           ))}
         </div>
       </div>
+      <Lightbox tx={tx} index={index} setIndex={setIdx} />
     </section>
   );
 }

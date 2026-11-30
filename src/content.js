@@ -13,7 +13,19 @@ export const business = {
   hoursBakery: { open: 8, close: 23 },
   hoursCafe: { open: 7, close: 23 },
   rating: { value: '4,9', valueAr: '4.9', count: 35 },
-  review: 'La gente es muy amable y el servicio está súper bien.', // reseña de Google, en su idioma original
+  // Ficha real de Google Maps (comprobada el 30/11/2026): 4,9 con 35 opiniones.
+  google: {
+    placeId: 'ChIJl0DUJySLoxIRR2bvYX2Qshs',
+    cid: '1995816453066942023',
+    lat: 41.2253436, lng: 1.5336101,
+    // Temas que más se repiten en las opiniones, según el resumen de Google.
+    topics: ['tacos', 'sabor', 'sonrisa', 'batidos'],
+  },
+  // Reseñas destacadas, en su idioma original. Para añadir una: copia el texto de Google
+  // y, si quieres que lleve a esa reseña concreta, pega su enlace de «Compartir» en url.
+  reviews: [
+    { text: 'La gente es muy amable y el servicio está súper bien.', author: '', url: '' },
+  ],
   instagramCafe: { handle: '@cafeterialaperla_elvendrell', url: 'https://www.instagram.com/cafeterialaperla_elvendrell/' },
   // Redes sociales. Solo se muestran las que tienen url.
   // Instagram de la pastelería: cuenta «La Perla» que coincide con la tarjeta (comprobada el 30/11/2026).
@@ -38,8 +50,11 @@ export const business = {
   },
 };
 
-export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(business.mapsQuery)}&output=embed`;
-export const mapsDirections = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(business.mapsQuery)}`;
+// La ficha de Google figura en el número 100; con esta búsqueda el mapa marca La Perla con su tarjeta (nota y opiniones).
+export const mapsEmbed = `https://maps.google.com/maps?q=${encodeURIComponent('La Perla, Ctra. de Valls, 100, 43700 El Vendrell')}&z=17&output=embed&hl=es`;
+export const mapsDirections = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('La Perla, ' + business.mapsQuery)}&destination_place_id=${business.google.placeId}`;
+export const googleReviewsUrl = `https://search.google.com/local/reviews?placeid=${business.google.placeId}`;
+export const googleWriteReviewUrl = `https://search.google.com/local/writereview?placeid=${business.google.placeId}`;
 export const waLink = (text) => `https://wa.me/${business.whatsapp.wa}?text=${encodeURIComponent(text)}`;
 
 // Fotos (extraídas de los catálogos del cliente, ver scripts/images.mjs).
@@ -96,6 +111,7 @@ export const t = {
         'Vasitos de crema y chocolate con fresas',
       ],
       galleryTitle: 'Algunas de nuestras mesas',
+      zoom: 'Ampliar foto', close: 'Cerrar', prev: 'Foto anterior', next: 'Foto siguiente', of: 'de',
       alts: [
         'Tarta de flan con nata y fresas',
         'Bandeja de ensaladas variadas con tomate cherry',
@@ -163,7 +179,10 @@ export const t = {
     },
     reviews: {
       eyebrow: 'Opiniones', title: 'Lo que dicen de nosotros',
-      count: 'reseñas en Google', source: 'Reseña en Google',
+      count: 'opiniones en Google', source: 'Opinión en Google',
+      seeAll: 'Ver todas las opiniones', write: 'Escribir una opinión',
+      topics: 'Lo que más destacan', ratingLink: 'Ver las opiniones en Google',
+      topicNames: { tacos: 'Tacos', sabor: 'Sabor', sonrisa: 'Sonrisa', batidos: 'Batidos' },
     },
     visit: {
       eyebrow: 'Visítanos', title: 'Ven a vernos',
@@ -226,6 +245,7 @@ export const t = {
         'Gotets de crema i xocolata amb maduixes',
       ],
       galleryTitle: 'Algunes de les nostres taules',
+      zoom: 'Amplia la foto', close: 'Tanca', prev: 'Foto anterior', next: 'Foto següent', of: 'de',
       alts: [
         'Pastís de flam amb nata i maduixes',
         'Safata d’amanides variades amb tomàquet cherry',
@@ -293,7 +313,10 @@ export const t = {
     },
     reviews: {
       eyebrow: 'Opinions', title: 'El que diuen de nosaltres',
-      count: 'ressenyes a Google', source: 'Ressenya a Google (en castellà)',
+      count: 'opinions a Google', source: 'Opinió a Google (en castellà)',
+      seeAll: 'Mostra totes les opinions', write: 'Escriu una opinió',
+      topics: 'El que més destaquen', ratingLink: 'Mostra les opinions a Google',
+      topicNames: { tacos: 'Tacos', sabor: 'Sabor', sonrisa: 'Somriure', batidos: 'Batuts' },
     },
     visit: {
       eyebrow: 'Visita’ns', title: 'Vine a veure’ns',
@@ -356,6 +379,7 @@ export const t = {
         'كؤوس كريمة وشوكولاتة بالفراولة',
       ],
       galleryTitle: 'بعض موائدنا',
+      zoom: 'تكبير الصورة', close: 'إغلاق', prev: 'الصورة السابقة', next: 'الصورة التالية', of: 'من',
       alts: [
         'كعكة فلان بالكريمة والفراولة',
         'صينية سلطات متنوعة بالطماطم الصغيرة',
@@ -424,6 +448,9 @@ export const t = {
     reviews: {
       eyebrow: 'آراء الزبائن', title: 'ماذا يقول زبائننا',
       count: 'تقييمًا على Google', source: 'تقييم على Google (بالإسبانية)',
+      seeAll: 'عرض كل التقييمات', write: 'اكتب تقييمًا',
+      topics: 'أكثر ما يمدحه الزبائن', ratingLink: 'عرض التقييمات على Google',
+      topicNames: { tacos: 'التاكوس', sabor: 'النكهة', sonrisa: 'الابتسامة', batidos: 'العصائر' },
     },
     visit: {
       eyebrow: 'زورونا', title: 'تفضّلوا بزيارتنا',

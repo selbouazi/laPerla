@@ -1,28 +1,84 @@
-import { business, mapsDirections, mapsEmbed } from '../content.js';
+import { business, googleReviewsUrl, googleWriteReviewUrl, mapsDirections, mapsEmbed } from '../content.js';
 import { Eyebrow, Icon, Logo, Reveal, Stars, WhatsAppIcon } from './ui.jsx';
 import { SocialIcon, activeSocial } from './Social.jsx';
 import { useConsent } from '../consent.jsx';
 
+function GoogleG({ className = 'h-5 w-5' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path fill="#4285F4" d="M22.6 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.32-4.74 3.32-8.09z" />
+      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.24 1.06-3.72 1.06-2.86 0-5.29-1.93-6.15-4.53H2.18v2.84A11 11 0 0 0 12 23z" />
+      <path fill="#FBBC05" d="M5.85 14.11A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.44.35-2.11V7.05H2.18A11 11 0 0 0 1 12c0 1.78.43 3.45 1.18 4.95l3.67-2.84z" />
+      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.6 10.6 0 0 0 12 1 11 11 0 0 0 2.18 7.05l3.67 2.84C6.71 7.31 9.14 5.38 12 5.38z" />
+    </svg>
+  );
+}
+
 export function Reviews({ lang, tx }) {
   const r = tx.reviews;
+  const value = lang === 'ar' ? business.rating.valueAr : business.rating.value;
   return (
-    <section aria-labelledby="opiniones-titulo" className="border-y border-line bg-peach-soft">
-      <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:py-24">
-        <Reveal>
+    <section id="opiniones" aria-labelledby="opiniones-titulo" className="border-y border-line bg-peach-soft">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8 lg:py-24">
+        <Reveal className="lg:col-span-5">
           <Eyebrow>{r.eyebrow}</Eyebrow>
-          <h2 id="opiniones-titulo" className="sr-only">{r.title}</h2>
-          <div className="mt-6 flex flex-col items-center gap-2">
-            <span className="font-display text-7xl font-semibold leading-none">{lang === 'ar' ? business.rating.valueAr : business.rating.value}</span>
-            <Stars />
-            <span className="text-sm text-cocoa">{business.rating.count} {r.count}</span>
-          </div>
-          <figure className="mt-10">
-            <blockquote lang="es" dir="ltr" className="font-display text-3xl italic leading-snug text-espresso sm:text-4xl">
-              «{business.review}»
-            </blockquote>
-            <figcaption className="mt-4 text-sm text-cocoa">{r.source}</figcaption>
-          </figure>
+          <h2 id="opiniones-titulo" className="mt-4 font-display text-4xl font-medium sm:text-5xl">{r.title}</h2>
+          <a
+            href={googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-8 flex items-center gap-5 rounded-[1.5rem] border border-line bg-cream p-5 shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(46_29_20/0.5)]"
+          >
+            <span className="font-display text-6xl font-semibold leading-none text-espresso">{value}</span>
+            <span className="flex flex-1 flex-col gap-1">
+              <Stars />
+              <span className="text-sm text-cocoa">{business.rating.count} {r.count}</span>
+              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-terracotta">
+                <GoogleG className="h-4 w-4" />
+                {r.seeAll}
+                <Icon name="arrow" className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1 rtl:-scale-x-100 motion-safe:rtl:group-hover:-translate-x-1" />
+              </span>
+            </span>
+          </a>
+          <a
+            href={googleWriteReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-espresso px-6 py-3.5 font-medium text-cream transition duration-300 hover:bg-terracotta motion-safe:hover:-translate-y-0.5 sm:w-auto"
+          >
+            <Icon name="star" className="h-4 w-4" />
+            {r.write}
+          </a>
         </Reveal>
+
+        <div className="lg:col-span-7">
+          <ul className="grid gap-4">
+            {business.reviews.map((rv, i) => (
+              <Reveal as="li" key={rv.text} delay={i * 0.06}>
+                <figure className="rounded-[1.5rem] bg-cream p-6 shadow-sm sm:p-8">
+                  <Stars />
+                  <blockquote lang="es" dir="ltr" className="mt-4 font-display text-2xl italic leading-snug text-espresso sm:text-3xl">
+                    «{rv.text}»
+                  </blockquote>
+                  <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-cocoa">
+                    <span className="inline-flex items-center gap-2"><GoogleG className="h-4 w-4" />{rv.author ? `${rv.author} · ` : ''}{r.source}</span>
+                    <a href={rv.url || googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-terracotta underline underline-offset-4">
+                      {r.ratingLink}
+                    </a>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </ul>
+          <Reveal className="mt-6" delay={0.1}>
+            <p className="text-sm font-medium text-espresso">{r.topics}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {business.google.topics.map((tp) => (
+                <li key={tp} className="rounded-full border border-terracotta/25 bg-cream px-4 py-1.5 text-sm text-cocoa">{r.topicNames[tp]}</li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

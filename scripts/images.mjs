@@ -24,7 +24,9 @@ await mkdir(OUT, { recursive: true });
 for (const [name, file] of Object.entries(PICKS)) {
   const img = sharp(`${SRC}/${file}.png`);
   const { width } = await img.metadata();
-  for (const w of WIDTHS) {
+  // Las fotos de la galería de catering también en 1200 px, para verlas ampliadas.
+  const widths = name.startsWith('cat-') ? [...WIDTHS, 1200] : WIDTHS;
+  for (const w of widths) {
     await sharp(`${SRC}/${file}.png`).resize({ width: Math.min(w, width) })
       .webp({ quality: 70 }).toFile(`${OUT}/${name}-${w}.webp`);
   }

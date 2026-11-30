@@ -36,9 +36,9 @@ export function Pastry({ tx }) {
             const special = images.special.includes(img);
             const alt = special ? p.specialAlts[images.special.indexOf(img)] : p.alts[images.classic.indexOf(img)];
             return (
-              <Reveal key={img} delay={(i % 3) * 0.05} className="relative overflow-hidden rounded-2xl ring-1 ring-line">
+              <Reveal key={img} delay={(i % 3) * 0.05} className="group relative overflow-hidden rounded-2xl ring-1 ring-line transition duration-500 hover:shadow-[0_18px_34px_-20px_rgb(46_29_20/0.55)]">
                 <div className="aspect-[4/5]">
-                  <Photo name={img} alt={alt} sizes="(min-width: 1024px) 18vw, 31vw" />
+                  <Photo name={img} alt={alt} sizes="(min-width: 1024px) 18vw, 31vw" className="transition-transform duration-700 ease-out motion-safe:group-hover:scale-110" />
                 </div>
                 <span className="absolute bottom-2 start-2 rounded-full bg-cream/90 px-2.5 py-1 text-xs font-medium text-espresso tabular">
                   {special ? business.prices.special : business.prices.classic} {p.perKg}
@@ -59,9 +59,9 @@ export function Bread({ tx }) {
       <div className="grid items-center gap-10 rounded-[2rem] bg-paper p-6 sm:p-10 lg:grid-cols-12 lg:gap-12">
         <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:order-2 lg:col-span-7">
           {images.bread.map((img, i) => (
-            <Reveal key={img} delay={i * 0.05} className={`overflow-hidden ring-1 ring-line ${i === 1 ? 'arch' : 'rounded-2xl'}`}>
+            <Reveal key={img} delay={i * 0.05} className={`group overflow-hidden ring-1 ring-line ${i === 1 ? 'arch' : 'rounded-2xl'}`}>
               <div className="aspect-[3/4]">
-                <Photo name={img} alt={b.alts[i]} sizes="(min-width: 1024px) 18vw, 31vw" />
+                <Photo name={img} alt={b.alts[i]} sizes="(min-width: 1024px) 18vw, 31vw" className="transition-transform duration-700 ease-out motion-safe:group-hover:scale-110" />
               </div>
             </Reveal>
           ))}
