@@ -41,6 +41,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = '0'; npx playwright install chromium
 - **Nombres de las pastas:** el catálogo solo trae fotos y el precio por kilo.
 - **Traducciones al catalán y al árabe:** hay que pedir que una persona nativa las revise.
 - **Redes:** la sección «Síguenos» y el pie enlazan a @pastelerialaperlaelvendrell._ y a @cafeterialaperla_elvendrell. Hay que confirmar con el cliente que la cuenta oficial es la que termina en «._», porque también existe @pastelerialaperlaelvendrell. No se ha encontrado ninguna cuenta de TikTok; para añadirla, rellena `handle` y `url` en `business.social` dentro de `src/content.js` y aparecerá sola.
-- **Aviso legal y privacidad:** faltan la razón social y el NIF. Hoy la web no usa cookies ni analítica, y el mapa de Google solo se carga si se pide.
+- **Textos legales:** las páginas `/aviso-legal`, `/privacidad` y `/cookies` están hechas (textos en `src/legal.js`), pero faltan el nombre o razón social del titular, el NIF y un correo de contacto. Se rellenan en `business.legal`, dentro de `src/content.js`; mientras tanto aparece «[PENDIENTE]». Los textos son una plantilla: conviene que los revise un gestor o asesor antes de publicar.
+- **Cookies:** la web no usa analítica ni publicidad. El mapa de Google instala cookies de terceros, así que solo se carga cuando el visitante acepta en el aviso de cookies; desde entonces aparece siempre cargado. La decisión se puede cambiar con «Configurar cookies» en el pie.
 - **Dominio** y logotipo en vector, si existe.
 - **Ficha de Google:** corregir la descripción equivocada (la de la tienda de lencería).

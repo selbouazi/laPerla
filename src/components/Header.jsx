@@ -54,7 +54,7 @@ export default function Header({ lang, tx, setLang }) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-20 lg:px-8">
-        <a href="#top" className="shrink-0 rounded-md" onClick={() => setOpen(false)}>
+        <a href="/#top" className="shrink-0 rounded-md" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
@@ -62,7 +62,7 @@ export default function Header({ lang, tx, setLang }) {
           <ul className="flex items-center gap-7 text-[0.95rem] text-cocoa">
             {tx.nav.map(([id, label]) => (
               <li key={id}>
-                <a href={`#${id}`} className="rounded py-2 transition-colors hover:text-terracotta">{label}</a>
+                <a href={`/#${id}`} className="rounded py-2 transition-colors hover:text-terracotta">{label}</a>
               </li>
             ))}
           </ul>
@@ -79,7 +79,7 @@ export default function Header({ lang, tx, setLang }) {
             <span dir="ltr" className="tabular">{business.phoneMain.display}</span>
           </a>
           <a
-            href="#presupuesto"
+            href="/#presupuesto"
             className="hidden items-center gap-2 rounded-full bg-espresso px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-terracotta md:inline-flex"
           >
             {tx.quote}
@@ -102,7 +102,7 @@ export default function Header({ lang, tx, setLang }) {
           <ul className="divide-y divide-line">
             {tx.nav.map(([id, label]) => (
               <li key={id}>
-                <a href={`#${id}`} onClick={() => setOpen(false)} className="flex items-center justify-between py-3.5 font-display text-2xl text-espresso">
+                <a href={`/#${id}`} onClick={() => setOpen(false)} className="flex items-center justify-between py-3.5 font-display text-2xl text-espresso">
                   {label}
                   <Icon name="arrow" className="h-5 w-5 text-terracotta rtl:-scale-x-100" />
                 </a>

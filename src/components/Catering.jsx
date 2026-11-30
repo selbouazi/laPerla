@@ -114,7 +114,10 @@ function QuoteForm({ lang, tx }) {
         {f.orCall}{' '}
         <a href={`tel:${business.phoneMain.tel}`} className="font-medium text-terracotta underline underline-offset-4" dir="ltr">{business.phoneMain.display}</a>
       </p>
-      <p className="mt-4 border-t border-line pt-4 text-xs text-cocoa">{f.note}</p>
+      <p className="mt-4 border-t border-line pt-4 text-xs text-cocoa">
+        {f.note}{' '}
+        <a href="/privacidad" className="font-medium text-terracotta underline underline-offset-4">{f.privacyLink}</a>
+      </p>
     </form>
   );
 }

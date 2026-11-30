@@ -26,6 +26,16 @@ export const business = {
   ],
   mapsQuery: 'Carretera de Valls 104, 43700 El Vendrell',
   prices: { classic: 13, special: 18 },
+  // Datos del titular para el aviso legal. PENDIENTE: el cliente debe facilitarlos.
+  legal: {
+    holder: '[PENDIENTE: nombre o razón social del titular]',
+    nif: '[PENDIENTE: NIF/CIF]',
+    address: 'Carretera de Valls, 102-104, 43700 El Vendrell (Tarragona)',
+    email: '[PENDIENTE: correo electrónico de contacto]',
+    phone: '612 24 98 43',
+    registry: '', // si es una sociedad: datos del Registro Mercantil
+    updated: '30/11/2026',
+  },
 };
 
 export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(business.mapsQuery)}&output=embed`;
@@ -110,7 +120,7 @@ export const t = {
         message: '¿Qué te gustaría? (opcional)', placeholder: 'Por ejemplo: salado y dulce, mesa de fruta…',
         submit: 'Enviar por WhatsApp',
         orCall: 'o llama al',
-        note: 'Se abrirá WhatsApp con tu mensaje. Esta web no guarda ningún dato.',
+        note: 'Se abrirá WhatsApp con tu mensaje. Esta web no guarda ningún dato.', privacyLink: 'Política de privacidad',
         build: (f) => `Hola, La Perla. Soy ${f.name}. Me gustaría un presupuesto de catering${f.date ? ` para el ${f.date}` : ''}${f.guests ? `, unas ${f.guests} personas` : ''}${f.type ? ` (${f.type})` : ''}.${f.message ? ` ${f.message}` : ''}`,
       },
     },
@@ -159,8 +169,8 @@ export const t = {
       eyebrow: 'Visítanos', title: 'Ven a vernos',
       bakery: 'Panadería y pastelería', cafe: 'Cafetería',
       everyDay: 'Todos los días', orders: 'Pedidos y catering por teléfono y WhatsApp',
-      directions: 'Cómo llegar', showMap: 'Ver el mapa',
-      mapNote: 'Al cargar el mapa, Google puede usar cookies.',
+      directions: 'Cómo llegar', showMap: 'Aceptar cookies y ver el mapa',
+      mapNote: 'El mapa de Google usa cookies de terceros. Solo se carga si las aceptas.',
       mapTitle: 'Mapa de La Perla en la Carretera de Valls, El Vendrell',
     },
     social: {
@@ -169,7 +179,13 @@ export const t = {
       labels: { pastry: 'Pastelería y catering', cafe: 'Cafetería', tiktok: 'TikTok' },
       follow: 'Seguir',
     },
-    footer: { privacy: 'Esta web no usa cookies ni analítica.' },
+    footer: { privacy: 'Sin analítica ni publicidad. Solo usamos las cookies de Google Maps si las aceptas.' },
+    legal: { notice: 'Aviso legal', privacy: 'Política de privacidad', cookies: 'Política de cookies', settings: 'Configurar cookies', back: 'Volver al inicio', onlyEs: '', updated: 'Última actualización' },
+    consent: {
+      title: 'Cookies',
+      text: 'Usamos cookies de terceros solo para mostrarte el mapa de Google Maps. No usamos analítica ni publicidad. Puedes aceptarlas o rechazarlas, y cambiar de opinión cuando quieras desde el pie de la página.',
+      accept: 'Aceptar', reject: 'Rechazar',
+    },
   },
 
   // Traducción al catalán: PENDIENTE de revisión por una persona nativa.
@@ -234,7 +250,7 @@ export const t = {
         message: 'Què t’agradaria? (opcional)', placeholder: 'Per exemple: salat i dolç, taula de fruita…',
         submit: 'Envia per WhatsApp',
         orCall: 'o truca al',
-        note: 'S’obrirà WhatsApp amb el teu missatge. Aquest web no desa cap dada.',
+        note: 'S’obrirà WhatsApp amb el teu missatge. Aquest web no desa cap dada.', privacyLink: 'Política de privadesa',
         build: (f) => `Hola, La Perla. Soc ${f.name}. Voldria un pressupost de càtering${f.date ? ` per al ${f.date}` : ''}${f.guests ? `, unes ${f.guests} persones` : ''}${f.type ? ` (${f.type})` : ''}.${f.message ? ` ${f.message}` : ''}`,
       },
     },
@@ -283,8 +299,8 @@ export const t = {
       eyebrow: 'Visita’ns', title: 'Vine a veure’ns',
       bakery: 'Fleca i pastisseria', cafe: 'Cafeteria',
       everyDay: 'Cada dia', orders: 'Comandes i càtering per telèfon i WhatsApp',
-      directions: 'Com arribar-hi', showMap: 'Mostra el mapa',
-      mapNote: 'En carregar el mapa, Google pot fer servir galetes.',
+      directions: 'Com arribar-hi', showMap: 'Accepta les galetes i mostra el mapa',
+      mapNote: 'El mapa de Google fa servir galetes de tercers. Només es carrega si les acceptes.',
       mapTitle: 'Mapa de La Perla a la carretera de Valls, el Vendrell',
     },
     social: {
@@ -293,7 +309,13 @@ export const t = {
       labels: { pastry: 'Pastisseria i càtering', cafe: 'Cafeteria', tiktok: 'TikTok' },
       follow: 'Segueix',
     },
-    footer: { privacy: 'Aquest web no fa servir galetes ni analítica.' },
+    footer: { privacy: 'Sense analítica ni publicitat. Només fem servir les galetes de Google Maps si les acceptes.' },
+    legal: { notice: 'Avís legal', privacy: 'Política de privadesa', cookies: 'Política de galetes', settings: 'Configura les galetes', back: 'Torna a l’inici', onlyEs: 'Aquest text legal està disponible en castellà.', updated: 'Darrera actualització' },
+    consent: {
+      title: 'Galetes',
+      text: 'Fem servir galetes de tercers només per mostrar-te el mapa de Google Maps. No fem servir analítica ni publicitat. Pots acceptar-les o rebutjar-les, i canviar d’opinió quan vulguis des del peu de la pàgina.',
+      accept: 'Accepta', reject: 'Rebutja',
+    },
   },
 
   // Traducción al árabe: PENDIENTE de revisión por una persona nativa.
@@ -358,7 +380,7 @@ export const t = {
         message: 'ماذا تريد؟ (اختياري)', placeholder: 'مثلًا: مالح وحلو، مائدة فواكه…',
         submit: 'أرسل عبر واتساب',
         orCall: 'أو اتصل على',
-        note: 'سيفتح واتساب ورسالتك جاهزة. هذا الموقع لا يحفظ أي بيانات.',
+        note: 'سيفتح واتساب ورسالتك جاهزة. هذا الموقع لا يحفظ أي بيانات.', privacyLink: 'سياسة الخصوصية',
         build: (f) => `مرحبًا La Perla، أنا ${f.name}. أرغب في عرض سعر لخدمة المناسبات${f.date ? ` بتاريخ ${f.date}` : ''}${f.guests ? `، لحوالي ${f.guests} شخصًا` : ''}${f.type ? ` (${f.type})` : ''}.${f.message ? ` ${f.message}` : ''}`,
       },
     },
@@ -407,8 +429,8 @@ export const t = {
       eyebrow: 'زورونا', title: 'تفضّلوا بزيارتنا',
       bakery: 'المخبز والحلويات', cafe: 'المقهى',
       everyDay: 'كل يوم', orders: 'الطلبات والمناسبات بالهاتف وواتساب',
-      directions: 'كيف تصل إلينا', showMap: 'عرض الخريطة',
-      mapNote: 'عند تحميل الخريطة قد تستخدم Google ملفات تعريف الارتباط.',
+      directions: 'كيف تصل إلينا', showMap: 'اقبل ملفات الارتباط واعرض الخريطة',
+      mapNote: 'تستخدم خريطة Google ملفات ارتباط من طرف ثالث، ولا تُحمَّل إلا إذا قبلتها.',
       mapTitle: 'خريطة La Perla على طريق فالس في إل فيندريل',
     },
     social: {
@@ -417,6 +439,12 @@ export const t = {
       labels: { pastry: 'الحلويات والمناسبات', cafe: 'المقهى', tiktok: 'تيك توك' },
       follow: 'تابِع',
     },
-    footer: { privacy: 'هذا الموقع لا يستخدم ملفات تعريف الارتباط ولا أدوات التحليل.' },
+    footer: { privacy: 'لا تحليلات ولا إعلانات. نستخدم ملفات ارتباط Google Maps فقط إذا قبلتها.' },
+    legal: { notice: 'الإشعار القانوني', privacy: 'سياسة الخصوصية', cookies: 'سياسة ملفات الارتباط', settings: 'إعدادات ملفات الارتباط', back: 'العودة إلى الصفحة الرئيسية', onlyEs: 'هذا النص القانوني متوفر باللغة الإسبانية.', updated: 'آخر تحديث' },
+    consent: {
+      title: 'ملفات تعريف الارتباط',
+      text: 'نستخدم ملفات ارتباط من طرف ثالث فقط لعرض خريطة Google Maps. لا نستخدم أدوات تحليل ولا إعلانات. يمكنك قبولها أو رفضها، وتغيير رأيك متى شئت من أسفل الصفحة.',
+      accept: 'قبول', reject: 'رفض',
+    },
   },
 };

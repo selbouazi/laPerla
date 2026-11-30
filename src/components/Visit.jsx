@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import { business, mapsDirections, mapsEmbed } from '../content.js';
 import { Eyebrow, Icon, Logo, Reveal, Stars, WhatsAppIcon } from './ui.jsx';
 import { SocialIcon, activeSocial } from './Social.jsx';
+import { useConsent } from '../consent.jsx';
 
 export function Reviews({ lang, tx }) {
   const r = tx.reviews;
@@ -51,7 +51,8 @@ const pad = (h) => `${String(h).padStart(2, '0')}:00`;
 
 export function Visit({ tx }) {
   const v = tx.visit;
-  const [showMap, setShowMap] = useState(false);
+  const { consent, setConsent } = useConsent();
+  const showMap = consent === 'accepted';
   return (
     <section id="visitanos" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
       <Reveal>
@@ -78,7 +79,7 @@ export function Visit({ tx }) {
                 <path d="M0 80 C 50 60, 80 100, 200 70" /><path d="M20 0 L 70 120" /><path d="M140 0 C 130 40, 150 80, 120 120" />
                 <circle cx="104" cy="66" r="9" fill="var(--color-terracotta)" stroke="none" />
               </svg>
-              <button type="button" onClick={() => setShowMap(true)}
+              <button type="button" onClick={() => setConsent('accepted')}
                 className="rounded-full border border-espresso/30 bg-cream px-6 py-3 font-medium text-espresso transition-colors hover:border-espresso">
                 {v.showMap}
               </button>
@@ -92,6 +93,7 @@ export function Visit({ tx }) {
 }
 
 export function Footer({ tx }) {
+  const { openSettings } = useConsent();
   return (
     <footer className="bg-espresso pb-28 pt-14 text-cream/80 md:pb-14">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-start md:justify-between lg:px-8">
@@ -100,7 +102,7 @@ export function Footer({ tx }) {
           <p className="mt-4 max-w-xs text-sm">{tx.hero.title}</p>
         </div>
         <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
-          {tx.nav.map(([id, label]) => <li key={id}><a href={`#${id}`} className="hover:text-cream">{label}</a></li>)}
+          {tx.nav.map(([id, label]) => <li key={id}><a href={`/#${id}`} className="hover:text-cream">{label}</a></li>)}
         </ul>
         <div className="text-sm">
           <p dir="ltr" className="tabular">{business.phoneMain.display} · {business.whatsapp.display}</p>
@@ -117,9 +119,17 @@ export function Footer({ tx }) {
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-2 border-t border-cream/15 px-4 pt-6 text-xs text-cream/70 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
-        <p>© {new Date().getFullYear()} La Perla · El Vendrell</p>
-        <p>{tx.footer.privacy}</p>
+      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-4 border-t border-cream/15 px-4 pt-6 text-xs text-cream/70 sm:px-6 lg:px-8">
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-cream/85">
+          <li><a href="/aviso-legal" className="underline-offset-4 hover:text-cream hover:underline">{tx.legal.notice}</a></li>
+          <li><a href="/privacidad" className="underline-offset-4 hover:text-cream hover:underline">{tx.legal.privacy}</a></li>
+          <li><a href="/cookies" className="underline-offset-4 hover:text-cream hover:underline">{tx.legal.cookies}</a></li>
+          <li><button type="button" onClick={openSettings} className="underline-offset-4 hover:text-cream hover:underline">{tx.legal.settings}</button></li>
+        </ul>
+        <div className="flex flex-col gap-2 sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} La Perla · El Vendrell</p>
+          <p>{tx.footer.privacy}</p>
+        </div>
       </div>
     </footer>
   );
@@ -133,7 +143,7 @@ export function MobileBar({ tx }) {
         <a href={`tel:${business.phoneMain.tel}`} className="flex flex-1 items-center justify-center gap-2 rounded-full border border-espresso/25 py-3 font-medium text-espresso">
           <Icon name="phone" className="h-4 w-4" />{tx.call}
         </a>
-        <a href="#presupuesto" className="flex flex-[1.4] items-center justify-center gap-2 rounded-full bg-espresso py-3 font-medium text-cream">
+        <a href="/#presupuesto" className="flex flex-[1.4] items-center justify-center gap-2 rounded-full bg-espresso py-3 font-medium text-cream">
           {tx.hero.ctaQuote}
         </a>
       </div>
