@@ -3,6 +3,7 @@ import { Eyebrow, Icon, Logo, Reveal, Stars, WhatsAppIcon } from './ui.jsx';
 import { SocialIcon, activeSocial } from './Social.jsx';
 import { useConsent } from '../consent.jsx';
 import { useMusic, SpeakerIcon } from '../music.jsx';
+import { useOpenStatus } from '../hours.js';
 
 function GoogleG({ className = 'h-5 w-5' }) {
   return (
@@ -85,10 +86,28 @@ export function Reviews({ lang, tx }) {
   );
 }
 
-function Place({ title, address, hours, phone, phoneLabel, everyDay, wa }) {
+/** «Abierto ahora · cierra a las 23:00» o «Cerrado · abre a las 8:00», en directo. */
+export function OpenBadge({ hours, status: s, className = '' }) {
+  const st = useOpenStatus(hours);
+  return (
+    <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium ${st.isOpen ? 'bg-[#e3efe6] text-[#1f5a3b]' : 'bg-paper text-cocoa'} ${className}`}>
+      <span className="relative flex h-2 w-2" aria-hidden="true">
+        {st.isOpen && <span className="absolute inline-flex h-full w-full rounded-full bg-[#2f8a57] opacity-60 motion-safe:animate-ping" />}
+        <span className={`relative inline-flex h-2 w-2 rounded-full ${st.isOpen ? 'bg-[#2f8a57]' : 'bg-cocoa/50'}`} />
+      </span>
+      {st.isOpen ? `${s.open} · ${s.closesAt} ` : `${s.closed} · ${s.opensAt} `}
+      <span dir="ltr" className="tabular">{st.isOpen ? st.closes : st.opens}</span>
+    </span>
+  );
+}
+
+function Place({ title, address, hours, hoursData, status, phone, phoneLabel, everyDay, wa }) {
   return (
     <div className="rounded-[1.5rem] border border-line bg-cream p-6">
-      <h3 className="font-display text-2xl font-medium">{title}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-display text-2xl font-medium">{title}</h3>
+        <OpenBadge hours={hoursData} status={status} />
+      </div>
       <ul className="mt-4 space-y-3 text-cocoa">
         <li className="flex gap-3"><Icon name="pin" className="mt-0.5 h-5 w-5 text-terracotta" /><span><span dir="ltr">{address}</span><br /><span dir="ltr">{business.city}</span></span></li>
         <li className="flex gap-3"><Icon name="clock" className="mt-0.5 h-5 w-5 text-terracotta" /><span>{everyDay} · <span dir="ltr" className="tabular">{hours}</span></span></li>
@@ -118,9 +137,9 @@ export function Visit({ tx }) {
       </Reveal>
       <div className="mt-10 grid gap-6 lg:grid-cols-12">
         <div className="grid gap-5 lg:col-span-5">
-          <Place title={v.bakery} address={business.addressBakery} everyDay={v.everyDay}
+          <Place title={v.bakery} address={business.addressBakery} everyDay={v.everyDay} hoursData={business.hoursBakery} status={v.status}
             hours={`${pad(business.hoursBakery.open)}–${pad(business.hoursBakery.close)}`} phone={business.phoneMain} />
-          <Place title={v.cafe} address={business.addressCafe} everyDay={v.everyDay}
+          <Place title={v.cafe} address={business.addressCafe} everyDay={v.everyDay} hoursData={business.hoursCafe} status={v.status}
             hours={`${pad(business.hoursCafe.open)}–${pad(business.hoursCafe.close)}`} phone={business.whatsapp} phoneLabel={v.orders} wa />
           <a href={mapsDirections} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-espresso px-6 py-3.5 font-medium text-cream transition-colors hover:bg-terracotta">

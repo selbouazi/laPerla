@@ -1,5 +1,6 @@
 import { business, images, waLink } from '../content.js';
 import { Eyebrow, Photo, Reveal, WhatsAppIcon } from './ui.jsx';
+import { OpenBadge } from './Visit.jsx';
 
 function Thumb({ img, alt, className = 'aspect-[4/5]' }) {
   return (
@@ -48,6 +49,7 @@ export default function Shop({ tx }) {
 
           <Reveal as="article" id="cafeteria" delay={0.12} className="on-dark flex flex-col rounded-[2rem] bg-ink p-6 text-cream sm:p-8">
             <p className="font-display text-[5.5rem] font-light leading-none text-peach tabular" dir="ltr" aria-hidden="true">7:00</p>
+            <OpenBadge hours={business.hoursCafe} status={tx.visit.status} className="mt-4 self-start" />
             <h3 className="mt-4 font-display text-3xl font-medium">{s.cafe.title}</h3>
             <p className="mt-2 leading-relaxed text-cream/75">{s.cafe.text}</p>
             <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
