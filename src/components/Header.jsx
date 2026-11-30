@@ -21,7 +21,7 @@ function LangSwitch({ lang, setLang, label, compact = false }) {
           >
             <Flag code={l.flag} className="h-3 w-[1.15rem] rounded-[2px] ring-1 ring-black/10" />
             {!compact && <span>{l.label}</span>}
-            <span className="sr-only">{compact ? l.name : ` ${l.name}`}</span>
+            <span className="sr-only" style={{ fontFamily: 'system-ui, sans-serif' }}>{compact ? l.name : ` ${l.name}`}</span>
           </button>
         );
       })}
@@ -50,7 +50,7 @@ export default function Header({ lang, tx, setLang }) {
   return (
     <header
       className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-        scrolled || open ? 'bg-cream/95 shadow-[0_1px_0_var(--color-line)] backdrop-blur' : 'bg-cream'
+        scrolled || open ? 'bg-cream/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md' : 'bg-paper'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-20 lg:px-8">

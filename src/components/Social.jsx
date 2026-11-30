@@ -26,7 +26,7 @@ export default function Social({ tx }) {
   const items = activeSocial();
   if (!items.length) return null;
   return (
-    <section id="redes" aria-labelledby="redes-titulo" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="redes" aria-labelledby="redes-titulo" className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
       <div className="grid gap-8 rounded-[2rem] bg-espresso p-6 text-cream sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12">
         <Reveal className="lg:col-span-5">
           <p className="tracking-eyebrow text-xs font-medium uppercase text-peach">{s.eyebrow}</p>

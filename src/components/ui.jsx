@@ -1,15 +1,16 @@
 import { m } from 'motion/react';
 
 /** Aparición suave al hacer scroll (respeta "reducir movimiento" vía MotionConfig). */
-export function Reveal({ children, className = '', delay = 0, as = 'div' }) {
+export function Reveal({ children, className = '', delay = 0, as = 'div', ...rest }) {
   const Tag = m[as];
   return (
     <Tag
+      {...rest}
       className={className}
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 26, filter: 'blur(6px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '0px 0px -12% 0px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </Tag>

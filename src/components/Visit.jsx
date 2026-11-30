@@ -2,6 +2,7 @@ import { business, googleReviewsUrl, googleWriteReviewUrl, mapsDirections, mapsE
 import { Eyebrow, Icon, Logo, Reveal, Stars, WhatsAppIcon } from './ui.jsx';
 import { SocialIcon, activeSocial } from './Social.jsx';
 import { useConsent } from '../consent.jsx';
+import { useMusic, SpeakerIcon } from '../music.jsx';
 
 function GoogleG({ className = 'h-5 w-5' }) {
   return (
@@ -18,7 +19,7 @@ export function Reviews({ lang, tx }) {
   const r = tx.reviews;
   const value = lang === 'ar' ? business.rating.valueAr : business.rating.value;
   return (
-    <section id="opiniones" aria-labelledby="opiniones-titulo" className="border-y border-line bg-peach-soft">
+    <section id="opiniones" aria-labelledby="opiniones-titulo" className="sheet bg-peach-soft">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8 lg:py-24">
         <Reveal className="lg:col-span-5">
           <Eyebrow>{r.eyebrow}</Eyebrow>
@@ -151,11 +152,11 @@ export function Visit({ tx }) {
 export function Footer({ tx }) {
   const { openSettings } = useConsent();
   return (
-    <footer className="bg-espresso pb-28 pt-14 text-cream/80 md:pb-14">
+    <footer className="on-dark sheet bg-ink pb-28 pt-20 text-cream/80 md:pb-14">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-start md:justify-between lg:px-8">
         <div>
           <span className="[&_*]:!text-cream"><Logo /></span>
-          <p className="mt-4 max-w-xs text-sm">{tx.hero.title}</p>
+          <p className="mt-4 max-w-xs text-sm">{tx.hero.claim}</p>
         </div>
         <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
           {tx.nav.map(([id, label]) => <li key={id}><a href={`/#${id}`} className="hover:text-cream">{label}</a></li>)}
@@ -185,6 +186,7 @@ export function Footer({ tx }) {
         <div className="flex flex-col gap-2 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} La Perla · El Vendrell</p>
           <p>{tx.footer.privacy}</p>
+          {business.music?.src && <p>{tx.footer.music}: {business.music.credit}</p>}
         </div>
       </div>
     </footer>
@@ -193,6 +195,7 @@ export function Footer({ tx }) {
 
 /** Barra fija en móvil: lo más usado a un toque. */
 export function MobileBar({ tx }) {
+  const music = useMusic();
   return (
     <aside aria-label={tx.hero.ctaQuote} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 p-3 backdrop-blur md:hidden">
       <div className="flex gap-3">
@@ -202,6 +205,12 @@ export function MobileBar({ tx }) {
         <a href="/#presupuesto" className="flex flex-[1.4] items-center justify-center gap-2 rounded-full bg-espresso py-3 font-medium text-cream">
           {tx.hero.ctaQuote}
         </a>
+        {music.available && (
+          <button type="button" onClick={music.toggle} aria-pressed={music.playing} aria-label={music.playing ? tx.music.off : tx.music.on}
+            className="flex w-12 shrink-0 items-center justify-center rounded-full border border-espresso/25 text-espresso">
+            <SpeakerIcon on={music.playing} />
+          </button>
+        )}
       </div>
     </aside>
   );

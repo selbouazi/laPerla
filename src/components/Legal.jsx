@@ -1,7 +1,7 @@
 import { legalPages, legalUpdated } from '../legal.js';
 import { Icon } from './ui.jsx';
 
-export const LEGAL_PATHS = Object.keys(legalPages);
+export { LEGAL_PATHS } from '../legalPaths.js';
 
 export default function Legal({ page, tx }) {
   const doc = legalPages[page];

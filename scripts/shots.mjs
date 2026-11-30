@@ -15,7 +15,9 @@ await mkdir('shots', { recursive: true });
 const browser = await chromium.launch();
 for (const r of runs) {
   const page = await browser.newPage({ viewport: { width: r.width, height: r.height }, deviceScaleFactor: 1, isMobile: !!r.mobile, hasTouch: !!r.mobile });
+  await page.addInitScript(() => { try { localStorage.setItem('laperla-cookies', 'rejected'); } catch {} });
   await page.goto(`${BASE}/?lang=${r.lang}`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2600); // fin de la animación de portada
   if (!r.top) {
     // Recorre la página para disparar las animaciones de aparición y la carga diferida
     const h = await page.evaluate(() => document.body.scrollHeight);

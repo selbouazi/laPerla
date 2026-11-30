@@ -1,29 +1,48 @@
 @import "tailwindcss";
 
+/* Primera regla tras el import: fondo de página, sin destello blanco al cargar */
+html, body { background: #f3ebe1; }
+
 @theme {
   --color-cream: #fbf6ef;
-  --color-paper: #f4eadf;
+  --color-paper: #f3ebe1;
   --color-peach: #f3c9ac;
   --color-peach-soft: #f8e1d0;
   --color-terracotta: #9a4524;
   --color-espresso: #2e1d14;
+  --color-ink: #1c120c;
   --color-cocoa: #5b4033;
   --color-line: #e6d6c6;
 
   --font-display: "Cormorant Variable", "Noto Naskh Arabic Variable", Georgia, serif;
   --font-sans: "Jost Variable", "Noto Naskh Arabic Variable", system-ui, sans-serif;
   --font-arabic: "Noto Naskh Arabic Variable", serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; overflow-x: clip; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    background: var(--color-cream);
+    background: var(--color-paper);
     color: var(--color-espresso);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  /* Grano muy suave sobre toda la página: une fotos, vídeo y fondos planos */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   /* Árabe: una sola familia para títulos y texto, con algo más de interlineado */
   :lang(ar) body, :lang(ar) .font-display:not(:lang(es)) { font-family: var(--font-arabic); }
@@ -31,10 +50,58 @@
   :lang(ar) .tracking-eyebrow { letter-spacing: 0; }
   ::selection { background: var(--color-peach); color: var(--color-espresso); }
   :focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: 3px; border-radius: 6px; }
+  .on-dark :focus-visible { outline-color: var(--color-peach); }
   h1, h2, h3 { text-wrap: balance; }
+  /* Cormorant usa números «antiguos» (el 3 baja); en títulos los queremos alineados */
+  .font-display { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
   p { text-wrap: pretty; }
 }
 
 @utility tracking-eyebrow { letter-spacing: 0.22em; }
 @utility arch { border-radius: 999px 999px 1.25rem 1.25rem; }
 @utility tabular { font-variant-numeric: tabular-nums; }
+/* Transición de «hoja»: la sección siguiente sube sobre la anterior con esquinas redondeadas */
+@utility sheet { position: relative; z-index: 10; margin-top: -3rem; border-radius: 3rem 3rem 0 0; }
+
+/* ---------- Portada (referencia Wild Pill, adaptada) ---------- */
+.hero-word {
+  --fs: min(19.6vh, 13.2vw);
+  font-size: var(--fs);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+.hero-row { display: flex; align-items: center; }
+.hero-half { display: block; }
+.hero-pill {
+  position: relative;
+  height: 1.81em;
+  width: 3.62em;
+  margin-inline: 0.085em;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #d8cbbd;
+  flex: none;
+}
+.hero-pill video, .hero-pill img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-hairline { position: absolute; inset: 0; background: #b9a999; opacity: 0; pointer-events: none; }
+
+@media (max-width: 720px) {
+  .hero-word { --fs: min(30vw, 15vh); }
+  .hero-row { flex-direction: column; }
+  .hero-pill {
+    width: calc(100vw - 40px);
+    height: calc((100vw - 40px) / 1.85);
+    margin-inline: 0;
+    margin-block: 0.1em;
+    font-size: 1rem;
+  }
+}

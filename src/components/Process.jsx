@@ -1,0 +1,100 @@
+import { useId, useState } from 'react';
+import { business, waLink } from '../content.js';
+import { Icon, Reveal, Sprig, WhatsAppIcon } from './ui.jsx';
+
+function formatDate(value, lang) {
+  if (!value) return '';
+  const [y, mo, d] = value.split('-').map(Number);
+  return new Date(y, mo - 1, d).toLocaleDateString(lang === 'ar' ? 'ar-MA' : `${lang}-ES`, { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function QuoteForm({ lang, tx }) {
+  const f = tx.process.form;
+  const id = useId();
+  const [data, setData] = useState({ name: '', date: '', guests: '', message: '' });
+  const set = (k) => (e) => setData((d) => ({ ...d, [k]: e.target.value }));
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const text = f.build({ ...data, name: data.name.trim(), message: data.message.trim(), date: formatDate(data.date, lang) });
+    window.open(waLink(text), '_blank', 'noopener');
+  };
+
+  const field = 'mt-1.5 block w-full rounded-xl border border-line bg-cream px-4 py-3 text-base text-espresso placeholder:text-cocoa/60 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/25';
+  const label = 'text-sm font-medium text-espresso';
+
+  return (
+    <form id="presupuesto" onSubmit={onSubmit} className="scroll-mt-24 rounded-[2rem] bg-cream p-6 text-espresso shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] sm:p-9">
+      <h3 className="font-display text-4xl font-medium tracking-[-0.01em]">{f.title}</h3>
+      <p className="mt-2 text-cocoa">{f.intro}</p>
+
+      <div className="mt-7 grid gap-4 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <label htmlFor={`${id}-name`} className={label}>{f.name}</label>
+          <input id={`${id}-name`} name="name" required autoComplete="name" value={data.name} onChange={set('name')} className={field} />
+        </div>
+        <div>
+          <label htmlFor={`${id}-date`} className={label}>{f.date}</label>
+          <input id={`${id}-date`} name="date" type="date" value={data.date} onChange={set('date')} className={field} />
+        </div>
+        <div>
+          <label htmlFor={`${id}-guests`} className={label}>{f.guests}</label>
+          <input id={`${id}-guests`} name="guests" type="number" inputMode="numeric" min="1" value={data.guests} onChange={set('guests')} className={field} />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor={`${id}-msg`} className={label}>{f.message}</label>
+          <textarea id={`${id}-msg`} name="message" rows={3} placeholder={f.placeholder} value={data.message} onChange={set('message')} className={field} />
+        </div>
+      </div>
+
+      <button type="submit" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1f6b47] px-6 py-4 font-medium text-white transition duration-300 hover:bg-[#17553a] active:scale-[0.98]">
+        <WhatsAppIcon />
+        {f.submit}
+      </button>
+      <p className="mt-3 text-center text-sm text-cocoa">
+        {f.orCall}{' '}
+        <a href={`tel:${business.phoneMain.tel}`} className="font-medium text-terracotta underline underline-offset-4" dir="ltr">{business.phoneMain.display}</a>
+      </p>
+      <p className="mt-4 border-t border-line pt-4 text-xs text-cocoa">
+        {f.note}{' '}
+        <a href="/privacidad" className="font-medium text-terracotta underline underline-offset-4">{f.privacyLink}</a>
+      </p>
+    </form>
+  );
+}
+
+/** Cómo funciona + formulario de presupuesto (WhatsApp). */
+export default function Process({ lang, tx }) {
+  const p = tx.process;
+  return (
+    <section id="como-funciona" className="on-dark sheet relative overflow-hidden bg-espresso py-24 text-cream lg:py-32">
+      <Sprig className="pointer-events-none absolute -end-10 top-16 w-80 rotate-12 text-cream/[0.07]" />
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-6">
+          <Reveal>
+            <p className="tracking-eyebrow text-xs font-medium uppercase text-peach">{p.eyebrow}</p>
+            <h2 className="mt-4 font-display text-5xl font-medium leading-[1] tracking-[-0.02em] sm:text-6xl">{p.title}</h2>
+          </Reveal>
+          <ol className="mt-12">
+            {p.steps.map(([title, text], i) => (
+              <Reveal as="li" key={title} delay={i * 0.08} className="grid grid-cols-[auto_1fr] gap-6 border-t border-cream/15 py-7">
+                <span className="font-display text-5xl font-light leading-none text-peach tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 className="font-display text-[1.7rem] font-medium leading-tight">{title}</h3>
+                  <p className="mt-2 leading-relaxed text-cream/75">{text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+          <a href={`tel:${business.phoneMain.tel}`} className="mt-6 inline-flex items-center gap-2 text-cream/90 underline-offset-4 hover:underline">
+            <Icon name="phone" className="h-4 w-4 text-peach" />
+            <span dir="ltr" className="tabular">{business.phoneMain.display}</span>
+          </a>
+        </div>
+        <Reveal className="lg:col-span-6" delay={0.1}>
+          <QuoteForm lang={lang} tx={tx} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
