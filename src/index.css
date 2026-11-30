@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf6ef;
+  --color-paper: #f4eadf;
+  --color-peach: #f3c9ac;
+  --color-peach-soft: #f8e1d0;
+  --color-terracotta: #9a4524;
+  --color-espresso: #2e1d14;
+  --color-cocoa: #5b4033;
+  --color-line: #e6d6c6;
+
+  --font-display: "Cormorant Variable", "Noto Naskh Arabic Variable", Georgia, serif;
+  --font-sans: "Jost Variable", "Noto Naskh Arabic Variable", system-ui, sans-serif;
+  --font-arabic: "Noto Naskh Arabic Variable", serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Árabe: una sola familia para títulos y texto, con algo más de interlineado */
+  :lang(ar) body, :lang(ar) .font-display:not(:lang(es)) { font-family: var(--font-arabic); }
+  :lang(ar) body { line-height: 1.85; }
+  :lang(ar) .tracking-eyebrow { letter-spacing: 0; }
+  ::selection { background: var(--color-peach); color: var(--color-espresso); }
+  :focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@utility tracking-eyebrow { letter-spacing: 0.22em; }
+@utility arch { border-radius: 999px 999px 1.25rem 1.25rem; }
+@utility tabular { font-variant-numeric: tabular-nums; }
