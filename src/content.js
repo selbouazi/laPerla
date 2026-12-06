@@ -68,7 +68,6 @@ export const video = {
 
 // Fotos (ver scripts/images.mjs). Los textos alternativos van en t[idioma].
 export const images = {
-  offer: ['ev-trono', 'ev-mesa', 'ev-mesadulce', 'ev-salados', 'plato-1', 'ev-pastas', 'ev-fruta'],
   gallery: ['ev-salon', 'ev-deco', 'ev-detalle', 'ev-pastela', 'ev-mesa-fruta', 'ev-zumos', 'cat-1', 'cat-6', 'cat-3', 'cat-8'],
   pastry: ['pas-1', 'pre-1', 'pas-2'],
   bread: ['pan-1', 'pan-2'],
@@ -106,16 +105,50 @@ export const t = {
       text: 'Al séptimo día, la familia se reúne para dar la bienvenida al bebé y celebrar su nombre. Es un día que no se repite. Por eso lo preparamos entero: el salón, la decoración, las mesas y la comida, con el sabor de casa.',
       quote: 'Recuerda: no celebramos un día cualquiera.',
     },
-    offer: {
-      eyebrow: 'Qué incluye', title: 'Todo lo que preparamos para tu Sabe3', hint: 'Desliza para ver más',
-      items: [
-        ['El salón y la decoración', 'Arcos de hojas, cortinas, globos y una zona con sofá para las fotos de la familia.', 'Zona de fotos con sofá de terciopelo, cortinas color crema y arcos de hojas blancas'],
-        ['Las mesas', 'Mesas redondas con bajoplato dorado, cristalería tallada y un detalle para cada invitado.', 'Mesa redonda montada con bajoplato dorado, copas de cristal, cajitas de regalo y centro de flores'],
-        ['Mesa dulce y bienvenida', 'Dátiles marroquíes con nuez en la entrada, postres en vaso y zumos para recibir a los invitados.', 'Mesa dulce con dispensadores de zumo, postres en vaso, velas y un osito de peluche'],
-        ['Bandejas saladas', 'Minihamburguesas, rollitos y bocados para picar, servidos por bandejas.', 'Bandejas de minihamburguesas con tomate cherry y rollitos salados'],
-        ['Platos tradicionales', 'Pollo con aceitunas y limón, pastela de marisco y otras recetas de casa.', 'Pollo dorado con especias sobre arroz'],
-        ['Pastas marroquíes', 'Bandejas surtidas con las pastas de nuestra pastelería.', 'Bandejas de pastas marroquíes con almendra, azúcar glas y cereza'],
-        ['Fruta y zumos', 'Fruta de temporada presentada en bandejas y zumos servidos en copa.', 'Bandejas de fruta con piña, mango, pitaya, uvas y manzanas'],
+    monta: {
+      eyebrow: 'Monta tu Sabe3', title: 'Elige lo que quieres para tu día',
+      body: 'Recorre cada categoría, mira nuestras fotos reales y añade lo que te guste. Lo pasamos a tu presupuesto.',
+      tabsLabel: 'Categorías', choose: 'Ver', prev: 'Anterior', next: 'Siguiente',
+      add: 'Lo quiero en mi Sabe3', added: 'En tu Sabe3', selection: 'Tu selección', cta: 'Pedir presupuesto',
+      hint: 'Arrastra, desliza o usa las flechas',
+      categories: [
+        ['decoracion', 'Decoración', [
+          ['ev-trono', 'Zona de fotos con sofá', 'Sofá de terciopelo, cortinas crema y arcos de hojas blancas.'],
+          ['ev-deco', 'Rincón con globos', 'Globos en tonos tierra, arcos blancos y espejo dorado.'],
+          ['ev-salon', 'El salón preparado', 'Mesas vestidas y centros de flores altos en todo el salón.'],
+        ]],
+        ['mesas', 'Mesas', [
+          ['ev-mesa', 'Mesa redonda vestida', 'Bajoplato dorado, cristalería tallada y centro de flores.'],
+          ['ev-detalle', 'Un detalle para cada invitado', 'Cajita de regalo y tarro de miel en cada cubierto.'],
+        ]],
+        ['dulce', 'Mesa dulce', [
+          ['ev-mesadulce', 'Mesa dulce y bienvenida', 'Postres en vaso, zumos y dátiles con nuez en la entrada.'],
+          ['cat-1', 'Tarta de flan', 'Con nata, fresas y pistacho.'],
+          ['cat-6', 'Tartaletas de fruta', 'Con crema y fruta variada.'],
+          ['cat-8', 'Vasitos de fruta', 'Fruta cortada en formato individual.'],
+        ]],
+        ['salados', 'Salados', [
+          ['ev-salados', 'Minihamburguesas', 'Con tomate cherry, servidas por bandejas.'],
+          ['sal-2', 'Bandeja variada', 'Empanadillas, rollitos y minipizzas.'],
+          ['sal-3', 'Ensaladas', 'Bandejas de ensaladas variadas para compartir.'],
+        ]],
+        ['platos', 'Platos tradicionales', [
+          ['plato-1', 'Pollo con especias', 'Pollo dorado sobre arroz.'],
+          ['ev-pastela', 'Pastela de marisco', 'Con gambas y limón.'],
+          ['plato-2', 'Fideos con canela', 'Con huevo, pasas y frutos secos.'],
+        ]],
+        ['pastas', 'Pastas', [
+          ['ev-pastas', 'Bandeja surtida', 'Pastas marroquíes variadas para los invitados.'],
+          ['pas-1', 'Pastas con mermelada', 'Cubiertas de almendra picada.'],
+          ['pre-1', 'Pastas decoradas', 'Con una flor de azúcar.'],
+          ['pas-2', 'Pastas craqueladas', 'Con azúcar glas.'],
+        ]],
+        ['fruta', 'Fruta y zumos', [
+          ['ev-fruta', 'Bandejas de fruta', 'Fruta de temporada presentada en bandeja.'],
+          ['ev-zumos', 'Zumos en copa', 'Naranja, fresa y piña.'],
+          ['cat-3', 'Copas de frutos rojos', 'Zumo servido en copa alta.'],
+          ['ev-mesa-fruta', 'Fruta en cada mesa', 'Bandeja de fruta y tarta para los invitados.'],
+        ]],
       ],
     },
     film: {
@@ -155,6 +188,7 @@ export const t = {
         message: '¿Qué os gustaría? (opcional)', placeholder: 'Por ejemplo: salón y decoración, mesa dulce, platos tradicionales…',
         submit: 'Enviar por WhatsApp', orCall: 'o llama al',
         note: 'Se abrirá WhatsApp con tu mensaje. Esta web no guarda ningún dato.', privacyLink: 'Política de privacidad',
+        picksTitle: 'Tu selección', picksIntro: 'Me interesa:', remove: 'Quitar',
         build: (f) => `Hola, La Perla. Soy ${f.name}. Me gustaría un presupuesto para un Sabe3${f.date ? ` el ${f.date}` : ''}${f.guests ? `, unos ${f.guests} invitados` : ''}.${f.message ? ` ${f.message}` : ''}`,
       },
     },
@@ -236,16 +270,50 @@ export const t = {
       text: 'Al setè dia, la família es reuneix per donar la benvinguda al nadó i celebrar el seu nom. És un dia que no es repeteix. Per això el preparem sencer: la sala, la decoració, les taules i el menjar, amb el gust de casa.',
       quote: 'Recorda: no celebrem un dia qualsevol.',
     },
-    offer: {
-      eyebrow: 'Què inclou', title: 'Tot el que preparem per al teu Sabe3', hint: 'Llisca per veure’n més',
-      items: [
-        ['La sala i la decoració', 'Arcs de fulles, cortines, globus i un racó amb sofà per a les fotos de la família.', 'Racó de fotos amb sofà de vellut, cortines de color crema i arcs de fulles blanques'],
-        ['Les taules', 'Taules rodones amb sotaplat daurat, cristalleria tallada i un detall per a cada convidat.', 'Taula rodona parada amb sotaplat daurat, copes de vidre, capsetes de regal i centre de flors'],
-        ['Taula dolça i benvinguda', 'Dàtils marroquins amb nou a l’entrada, postres en got i sucs per rebre els convidats.', 'Taula dolça amb dispensadors de suc, postres en got, espelmes i un osset de peluix'],
-        ['Safates salades', 'Minihamburgueses, rotllets i mossets per picar, servits per safates.', 'Safates de minihamburgueses amb tomàquet cherry i rotllets salats'],
-        ['Plats tradicionals', 'Pollastre amb olives i llimona, pastel·la de marisc i altres receptes de casa.', 'Pollastre daurat amb espècies sobre arròs'],
-        ['Pastes marroquines', 'Safates variades amb les pastes de la nostra pastisseria.', 'Safates de pastes marroquines amb ametlla, sucre de llustre i cirera'],
-        ['Fruita i sucs', 'Fruita de temporada presentada en safates i sucs servits en copa.', 'Safates de fruita amb pinya, mango, pitaia, raïm i pomes'],
+    monta: {
+      eyebrow: 'Munta el teu Sabe3', title: 'Tria el que vols per al teu dia',
+      body: 'Recorre cada categoria, mira les nostres fotos reals i afegeix el que t’agradi. Ho passem al teu pressupost.',
+      tabsLabel: 'Categories', choose: 'Mira', prev: 'Anterior', next: 'Següent',
+      add: 'Ho vull al meu Sabe3', added: 'Al teu Sabe3', selection: 'La teva selecció', cta: 'Demana pressupost',
+      hint: 'Arrossega, llisca o fes servir les fletxes',
+      categories: [
+        ['decoracion', 'Decoració', [
+          ['ev-trono', 'Racó de fotos amb sofà', 'Sofà de vellut, cortines de color crema i arcs de fulles blanques.'],
+          ['ev-deco', 'Racó amb globus', 'Globus en tons terrosos, arcs blancs i mirall daurat.'],
+          ['ev-salon', 'La sala preparada', 'Taules parades i centres de flors alts a tota la sala.'],
+        ]],
+        ['mesas', 'Taules', [
+          ['ev-mesa', 'Taula rodona parada', 'Sotaplat daurat, cristalleria tallada i centre de flors.'],
+          ['ev-detalle', 'Un detall per a cada convidat', 'Capseta de regal i pot de mel a cada cobert.'],
+        ]],
+        ['dulce', 'Taula dolça', [
+          ['ev-mesadulce', 'Taula dolça i benvinguda', 'Postres en got, sucs i dàtils amb nou a l’entrada.'],
+          ['cat-1', 'Pastís de flam', 'Amb nata, maduixes i festuc.'],
+          ['cat-6', 'Tartaletes de fruita', 'Amb crema i fruita variada.'],
+          ['cat-8', 'Gotets de fruita', 'Fruita tallada en format individual.'],
+        ]],
+        ['salados', 'Salats', [
+          ['ev-salados', 'Minihamburgueses', 'Amb tomàquet cherry, servides per safates.'],
+          ['sal-2', 'Safata variada', 'Empanades, rotllets i minipizzes.'],
+          ['sal-3', 'Amanides', 'Safates d’amanides variades per compartir.'],
+        ]],
+        ['platos', 'Plats tradicionals', [
+          ['plato-1', 'Pollastre amb espècies', 'Pollastre daurat sobre arròs.'],
+          ['ev-pastela', 'Pastel·la de marisc', 'Amb gambes i llimona.'],
+          ['plato-2', 'Fideus amb canyella', 'Amb ou, panses i fruits secs.'],
+        ]],
+        ['pastas', 'Pastes', [
+          ['ev-pastas', 'Safata variada', 'Pastes marroquines variades per als convidats.'],
+          ['pas-1', 'Pastes amb melmelada', 'Cobertes d’ametlla picada.'],
+          ['pre-1', 'Pastes decorades', 'Amb una flor de sucre.'],
+          ['pas-2', 'Pastes esquerdades', 'Amb sucre de llustre.'],
+        ]],
+        ['fruta', 'Fruita i sucs', [
+          ['ev-fruta', 'Safates de fruita', 'Fruita de temporada presentada en safata.'],
+          ['ev-zumos', 'Sucs en copa', 'Taronja, maduixa i pinya.'],
+          ['cat-3', 'Copes de fruits vermells', 'Suc servit en copa alta.'],
+          ['ev-mesa-fruta', 'Fruita a cada taula', 'Safata de fruita i pastís per als convidats.'],
+        ]],
       ],
     },
     film: {
@@ -285,6 +353,7 @@ export const t = {
         message: 'Què us agradaria? (opcional)', placeholder: 'Per exemple: sala i decoració, taula dolça, plats tradicionals…',
         submit: 'Envia per WhatsApp', orCall: 'o truca al',
         note: 'S’obrirà WhatsApp amb el teu missatge. Aquest web no desa cap dada.', privacyLink: 'Política de privadesa',
+        picksTitle: 'La teva selecció', picksIntro: 'M’interessa:', remove: 'Treu',
         build: (f) => `Hola, La Perla. Soc ${f.name}. Voldria un pressupost per a un Sabe3${f.date ? ` el ${f.date}` : ''}${f.guests ? `, uns ${f.guests} convidats` : ''}.${f.message ? ` ${f.message}` : ''}`,
       },
     },
@@ -366,16 +435,50 @@ export const t = {
       text: 'في اليوم السابع تجتمع العائلة لاستقبال المولود والاحتفال باسمه. إنه يوم لا يتكرر، ولذلك نحضّره كاملًا: القاعة والديكور والموائد والطعام، بنكهة البيت.',
       quote: 'تذكّر: نحن لا نحتفل بيوم عادي.',
     },
-    offer: {
-      eyebrow: 'ماذا نقدّم', title: 'كل ما نحضّره لسبوعك', hint: 'اسحب لرؤية المزيد',
-      items: [
-        ['القاعة والديكور', 'أقواس من الأوراق وستائر وبالونات، وركن بأريكة لصور العائلة.', 'ركن للصور بأريكة مخملية وستائر بلون الكريمة وأقواس من أوراق بيضاء'],
-        ['الموائد', 'موائد دائرية بصحون تقديم ذهبية وكؤوس كريستال وهدية صغيرة لكل ضيف.', 'مائدة دائرية بصحن تقديم ذهبي وكؤوس كريستال وعلب هدايا ووسط من الورود'],
-        ['مائدة الحلويات والاستقبال', 'تمر مغربي بالجوز عند المدخل، وحلويات في كؤوس وعصائر لاستقبال الضيوف.', 'مائدة حلويات بموزعات عصير وحلويات في كؤوس وشموع ودبّ صغير'],
-        ['صواني المملحات', 'برغر صغير ولفائف ولقيمات مالحة تُقدَّم في صوانٍ.', 'صوانٍ من البرغر الصغير بالطماطم الكرزية ولفائف مالحة'],
-        ['أطباق تقليدية', 'دجاج بالزيتون والليمون، وبسطيلة بالحوت والقمرون، ووصفات أخرى من البيت.', 'دجاج محمّر بالتوابل على الأرز'],
-        ['حلويات مغربية', 'صوانٍ متنوعة من حلويات محلّنا.', 'صوانٍ من الحلويات المغربية باللوز والسكر الناعم والكرز'],
-        ['فواكه وعصائر', 'فواكه الموسم في صوانٍ، وعصائر تُقدَّم في كؤوس.', 'صوانٍ من الفواكه بالأناناس والمانغو والتين الشوكي الأحمر والعنب والتفاح'],
+    monta: {
+      eyebrow: 'جهّز سبوعك', title: 'اختر ما تريده ليومك',
+      body: 'تصفّح كل فئة، وشاهد صورنا الحقيقية، وأضف ما يعجبك. ونضيفه إلى عرض السعر.',
+      tabsLabel: 'الفئات', choose: 'عرض', prev: 'السابق', next: 'التالي',
+      add: 'أريده في سبوعي', added: 'في سبوعك', selection: 'اختيارك', cta: 'اطلب عرض سعر',
+      hint: 'اسحب أو استخدم الأسهم',
+      categories: [
+        ['decoracion', 'الديكور', [
+          ['ev-trono', 'ركن الصور بالأريكة', 'أريكة مخملية وستائر بلون الكريمة وأقواس من أوراق بيضاء.'],
+          ['ev-deco', 'ركن البالونات', 'بالونات بألوان ترابية وأقواس بيضاء ومرآة ذهبية.'],
+          ['ev-salon', 'القاعة جاهزة', 'موائد مجهّزة ومزهريات طويلة في أرجاء القاعة.'],
+        ]],
+        ['mesas', 'الموائد', [
+          ['ev-mesa', 'مائدة دائرية مجهّزة', 'صحن تقديم ذهبي وكؤوس كريستال ووسط من الورود.'],
+          ['ev-detalle', 'هدية لكل ضيف', 'علبة هدية وعلبة عسل صغيرة عند كل صحن.'],
+        ]],
+        ['dulce', 'مائدة الحلويات', [
+          ['ev-mesadulce', 'مائدة الحلويات والاستقبال', 'حلويات في كؤوس وعصائر وتمر بالجوز عند المدخل.'],
+          ['cat-1', 'كعكة الفلان', 'بالكريمة والفراولة والفستق.'],
+          ['cat-6', 'تارت الفواكه', 'بالكريمة والفواكه المتنوعة.'],
+          ['cat-8', 'كؤوس الفواكه', 'فواكه مقطعة بحصص فردية.'],
+        ]],
+        ['salados', 'المملحات', [
+          ['ev-salados', 'برغر صغير', 'بالطماطم الكرزية، يُقدَّم في صوانٍ.'],
+          ['sal-2', 'صينية متنوعة', 'فطائر ولفائف وبيتزا صغيرة.'],
+          ['sal-3', 'سلطات', 'صوانٍ من السلطات المتنوعة للمشاركة.'],
+        ]],
+        ['platos', 'أطباق تقليدية', [
+          ['plato-1', 'دجاج بالتوابل', 'دجاج محمّر على الأرز.'],
+          ['ev-pastela', 'بسطيلة الحوت', 'بالقمرون والليمون.'],
+          ['plato-2', 'شعرية بالقرفة', 'بالبيض والزبيب والمكسرات.'],
+        ]],
+        ['pastas', 'الحلويات المغربية', [
+          ['ev-pastas', 'صينية متنوعة', 'حلويات مغربية متنوعة للضيوف.'],
+          ['pas-1', 'حلويات بالمربى', 'مغطاة باللوز المجروش.'],
+          ['pre-1', 'حلويات مزيّنة', 'بوردة من السكر.'],
+          ['pas-2', 'حلويات مشققة', 'بالسكر الناعم.'],
+        ]],
+        ['fruta', 'فواكه وعصائر', [
+          ['ev-fruta', 'صواني الفواكه', 'فواكه الموسم مقدَّمة في صينية.'],
+          ['ev-zumos', 'عصائر في كؤوس', 'برتقال وفراولة وأناناس.'],
+          ['cat-3', 'كؤوس الفواكه الحمراء', 'عصير يُقدَّم في كأس طويلة.'],
+          ['ev-mesa-fruta', 'فواكه على كل مائدة', 'صينية فواكه وكعكة للضيوف.'],
+        ]],
       ],
     },
     film: {
@@ -415,6 +518,7 @@ export const t = {
         message: 'ماذا تحبّون؟ (اختياري)', placeholder: 'مثلًا: القاعة والديكور، مائدة الحلويات، أطباق تقليدية…',
         submit: 'أرسل عبر واتساب', orCall: 'أو اتصل على',
         note: 'سيفتح واتساب ورسالتك جاهزة. هذا الموقع لا يحفظ أي بيانات.', privacyLink: 'سياسة الخصوصية',
+        picksTitle: 'اختيارك', picksIntro: 'أنا مهتم بـ:', remove: 'إزالة',
         build: (f) => `مرحبًا La Perla، أنا ${f.name}. أرغب في عرض سعر لحفل سبوع${f.date ? ` بتاريخ ${f.date}` : ''}${f.guests ? `، لحوالي ${f.guests} ضيفًا` : ''}.${f.message ? ` ${f.message}` : ''}`,
       },
     },

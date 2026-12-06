@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Manifesto from './Manifesto.jsx';
-import Offer from './Offer.jsx';
+import Configurator from './Configurator.jsx';
+import { SelectionProvider } from '../selection.jsx';
 import Film from './Film.jsx';
 import Gallery from './Gallery.jsx';
 import Process from './Process.jsx';
@@ -16,9 +17,9 @@ export default function Below(ctx) {
     if (id) document.getElementById(id)?.scrollIntoView();
   }, []);
   return (
-    <>
+    <SelectionProvider>
       <Manifesto {...ctx} />
-      <Offer {...ctx} />
+      <Configurator {...ctx} />
       <Film {...ctx} />
       <Gallery {...ctx} />
       <Process {...ctx} />
@@ -26,6 +27,6 @@ export default function Below(ctx) {
       <Shop {...ctx} />
       <Social {...ctx} />
       <Visit {...ctx} />
-    </>
+    </SelectionProvider>
   );
 }

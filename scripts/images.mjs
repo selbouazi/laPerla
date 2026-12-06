@@ -32,7 +32,9 @@ const PICKS = {
   // panadería (PENDIENTE: verificar que las fotos de pan son propias)
   'pan-1': 'pan_p02_4', 'pan-2': 'pan_p03_4', 'pan-3': 'pan_p03_5',
   // catering del catálogo que se mantienen en la galería
-  'plato-1': 'cat_p09_6',
+  'plato-1': 'cat_p09_6', 'plato-2': 'cat_p09_2',
+  // salados del catálogo para «Monta tu Sabe3»
+  'sal-2': 'cat_p07_3', 'sal-3': 'cat_p01_4',
   'cat-1': 'cat_p02_1', 'cat-3': 'cat_p05_6', 'cat-6': 'cat_p08_4', 'cat-8': 'cat_p06_5',
 };
 
@@ -57,7 +59,7 @@ for (const [name, [file, region]] of Object.entries(EVENTS)) {
   await write(`${EVENT}/${file}`, name, [400, 800, 1200], region);
 }
 for (const [name, file] of Object.entries(PICKS)) {
-  await write(`${CATALOG}/${file}.png`, name, name.startsWith('cat-') ? [400, 800, 1200] : [400, 800]);
+  await write(`${CATALOG}/${file}.png`, name, /^(cat|sal|plato)-/.test(name) ? [400, 800, 1200] : [400, 800]);
 }
 
 // Imagen para redes (Open Graph) 1200x630

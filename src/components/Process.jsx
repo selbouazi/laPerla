@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { business, waLink } from '../content.js';
 import { Icon, Reveal, Sprig, WhatsAppIcon } from './ui.jsx';
+import { pickNames, useSelection } from '../selection.jsx';
 
 function formatDate(value, lang) {
   if (!value) return '';
@@ -13,10 +14,16 @@ function QuoteForm({ lang, tx }) {
   const id = useId();
   const [data, setData] = useState({ name: '', date: '', guests: '', message: '' });
   const set = (k) => (e) => setData((d) => ({ ...d, [k]: e.target.value }));
+  const { picks, remove } = useSelection();
+  const names = pickNames(tx);
+  const chosen = picks.filter((id) => names[id]);
 
   const onSubmit = (e) => {
     e.preventDefault();
-    const text = f.build({ ...data, name: data.name.trim(), message: data.message.trim(), date: formatDate(data.date, lang) });
+    // Lo elegido en «Monta tu Sabe3» va delante de lo que escriba la persona
+    const intro = chosen.length ? `${f.picksIntro} ${chosen.map((id) => names[id]).join(', ')}.` : '';
+    const message = [intro, data.message.trim()].filter(Boolean).join(' ');
+    const text = f.build({ ...data, name: data.name.trim(), message, date: formatDate(data.date, lang) });
     window.open(waLink(text), '_blank', 'noopener');
   };
 
@@ -27,6 +34,23 @@ function QuoteForm({ lang, tx }) {
     <form id="presupuesto" onSubmit={onSubmit} className="scroll-mt-24 rounded-[2rem] bg-cream p-6 text-espresso shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] sm:p-9">
       <h3 className="font-display text-4xl font-medium tracking-[-0.01em]">{f.title}</h3>
       <p className="mt-2 text-cocoa">{f.intro}</p>
+
+      {chosen.length > 0 && (
+        <div className="mt-6 rounded-2xl bg-paper p-4">
+          <p className="text-sm font-medium text-espresso">{f.picksTitle}</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {chosen.map((id) => (
+              <li key={id} className="inline-flex items-center gap-1 rounded-full bg-cream py-1 pe-1 ps-3 text-sm text-espresso ring-1 ring-line">
+                {names[id]}
+                <button type="button" onClick={() => remove(id)} aria-label={`${f.remove}: ${names[id]}`}
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-cocoa transition hover:bg-paper hover:text-terracotta">
+                  <Icon name="close" className="h-3.5 w-3.5" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="mt-7 grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
