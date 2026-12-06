@@ -1,0 +1,15 @@
+{
+  "name": "La Perla · El Vendrell",
+  "short_name": "La Perla",
+  "description": "Sabe3, pastelería, panadería y cafetería en la Ctra. de Valls, El Vendrell.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3ebe1",
+  "theme_color": "#2e1d14",
+  "lang": "es",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
