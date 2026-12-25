@@ -17,18 +17,20 @@ export default function Film({ tx }) {
   };
 
   return (
-    <section id="video" className="on-dark sheet overflow-hidden bg-ink py-24 text-cream lg:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+    <section id="video" className="on-dark sheet overflow-hidden relative bg-ink py-28 text-cream lg:py-40">
+      <img src={video.filmPoster} alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-45 blur-[70px]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-ink/90 to-ink/50 rtl:bg-gradient-to-l" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-6 xl:col-span-5">
-          <p className="tracking-eyebrow text-xs font-medium uppercase text-peach">{f.eyebrow}</p>
-          <h2 className="mt-4 font-display text-5xl font-medium leading-[0.98] tracking-[-0.025em] sm:text-6xl lg:text-7xl">{f.title}</h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/75">{f.text}</p>
+          <p className="tracking-eyebrow text-xs font-medium uppercase text-gold">{f.eyebrow}</p>
+          <h2 className="mt-4 font-display text-5xl font-medium leading-[0.98] tracking-[-0.025em] sm:text-7xl lg:text-[6rem]">{f.title}</h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-cream/90">{f.text}</p>
           <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-cream/15 pt-8">
             {f.facts.map(([n, label]) => (
               <div key={label}>
                 <dt className="sr-only">{label}</dt>
-                <dd className="font-display text-5xl font-light leading-none text-peach">{n}</dd>
-                <dd className="mt-2 text-sm leading-snug text-cream/70">{label}</dd>
+                <dd className="font-display text-6xl font-light leading-none text-gold">{n}</dd>
+                <dd className="mt-2 text-sm leading-snug text-cream/90">{label}</dd>
               </div>
             ))}
           </dl>
@@ -61,7 +63,7 @@ export default function Film({ tx }) {
               )}
             </div>
           </div>
-          <p className="mt-4 text-center text-sm text-cream/60">{f.note}</p>
+          <p className="mt-4 text-center text-sm text-cream/85">{f.note}</p>
         </Reveal>
       </div>
     </section>

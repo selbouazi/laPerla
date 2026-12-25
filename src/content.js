@@ -62,14 +62,15 @@ export const waLink = (text) => `https://wa.me/${business.whatsapp.wa}?text=${en
 
 // Vídeos (ver README: cómo se generan desde source/eventos).
 export const video = {
-  loop: '/video/sabe3-loop.mp4', loopPoster: '/video/sabe3-loop-poster.webp',
+  wide: '/video/salon-ancho.mp4', widePoster: '/video/salon-ancho.webp',
+  tall: '/video/salon-alto.mp4', tallPoster: '/video/salon-alto.webp',
   film: '/video/sabe3-film.mp4', filmPoster: '/video/sabe3-film-poster.webp',
 };
 
 // Fotos (ver scripts/images.mjs). Los textos alternativos van en t[idioma].
 export const images = {
   gallery: ['ev-salon', 'ev-deco', 'ev-detalle', 'ev-pastela', 'ev-mesa-fruta', 'ev-zumos', 'cat-1', 'cat-6', 'cat-3', 'cat-8'],
-  pastry: ['pas-1', 'pre-1', 'pas-2'],
+  wall: Array.from({ length: 14 }, (_, i) => `wall-${i + 1}`),
   bread: ['pan-1', 'pan-2'],
 };
 
@@ -149,6 +150,15 @@ export const t = {
           ['cat-3', 'Copas de frutos rojos', 'Zumo servido en copa alta.'],
           ['ev-mesa-fruta', 'Fruta en cada mesa', 'Bandeja de fruta y tarta para los invitados.'],
         ]],
+      ],
+    },
+    plates: {
+      title: 'Platos para compartir',
+      items: [
+        ['Pollo dorado en salsa', 'Con aceitunas, en fuente grande para toda la mesa.'],
+        ['Pastela de marisco', 'Masa fina y crujiente, gambas y limón.'],
+        ['Fideos con canela', 'Con huevo, pasas, orejones y frutos secos.'],
+        ['Pastela de gambas', 'Con gambas enteras y rodajas de limón.'],
       ],
     },
     film: {
@@ -316,6 +326,15 @@ export const t = {
         ]],
       ],
     },
+    plates: {
+      title: 'Plats per compartir',
+      items: [
+        ['Pollastre daurat en salsa', 'Amb olives, en plata gran per a tota la taula.'],
+        ['Pastel·la de marisc', 'Massa fina i cruixent, gambes i llimona.'],
+        ['Fideus amb canyella', 'Amb ou, panses, orellanes i fruits secs.'],
+        ['Pastel·la de gambes', 'Amb gambes senceres i rodanxes de llimona.'],
+      ],
+    },
     film: {
       eyebrow: 'El vídeo', title: 'Així preparem un Sabe3',
       text: 'Acompanya’ns a muntar un Sabe3 complet, des de la taula dolça fins a l’última cadira.',
@@ -479,6 +498,15 @@ export const t = {
           ['cat-3', 'كؤوس الفواكه الحمراء', 'عصير يُقدَّم في كأس طويلة.'],
           ['ev-mesa-fruta', 'فواكه على كل مائدة', 'صينية فواكه وكعكة للضيوف.'],
         ]],
+      ],
+    },
+    plates: {
+      title: 'أطباق للمشاركة',
+      items: [
+        ['دجاج محمّر بالصلصة', 'بالزيتون، في طبق كبير لكل المائدة.'],
+        ['بسطيلة الحوت', 'عجين رقيق مقرمش مع القمرون والليمون.'],
+        ['شعرية بالقرفة', 'بالبيض والزبيب والمشمش المجفف والمكسرات.'],
+        ['بسطيلة القمرون', 'بالقمرون الكامل وشرائح الليمون.'],
       ],
     },
     film: {

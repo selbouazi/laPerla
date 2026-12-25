@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import Manifesto from './Manifesto.jsx';
 import Configurator from './Configurator.jsx';
 import { SelectionProvider } from '../selection.jsx';
+import Plates from './Plates.jsx';
 import Film from './Film.jsx';
 import Gallery from './Gallery.jsx';
 import Process from './Process.jsx';
@@ -20,6 +21,7 @@ export default function Below(ctx) {
     <SelectionProvider>
       <Manifesto {...ctx} />
       <Configurator {...ctx} />
+      <Plates {...ctx} />
       <Film {...ctx} />
       <Gallery {...ctx} />
       <Process {...ctx} />

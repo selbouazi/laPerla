@@ -27,13 +27,14 @@ export default function Social({ tx }) {
   if (!items.length) return null;
   return (
     <section id="redes" aria-labelledby="redes-titulo" className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-      <div className="grid gap-8 rounded-[2rem] bg-espresso p-6 text-cream sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <Reveal className="lg:col-span-5">
-          <p className="tracking-eyebrow text-xs font-medium uppercase text-peach">{s.eyebrow}</p>
-          <h2 id="redes-titulo" className="mt-4 font-display text-4xl font-medium sm:text-5xl">{s.title}</h2>
+      <div className="on-dark relative grid gap-8 overflow-hidden rounded-[2.5rem] bg-[#28492f] p-6 text-cream sm:p-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div aria-hidden="true" className="zellige absolute inset-0 text-cream/[0.08]" />
+        <Reveal className="relative lg:col-span-5">
+          <p className="tracking-eyebrow text-xs font-medium uppercase text-cream">{s.eyebrow}</p>
+          <h2 id="redes-titulo" className="mt-4 font-display text-4xl font-medium sm:text-7xl">{s.title}</h2>
           <p className="mt-3 leading-relaxed text-cream/80">{s.body}</p>
         </Reveal>
-        <ul className="grid gap-4 lg:col-span-7">
+        <ul className="relative grid gap-4 lg:col-span-7">
           {items.map((it, i) => (
             <Reveal as="li" key={it.key} delay={i * 0.06}>
               <a

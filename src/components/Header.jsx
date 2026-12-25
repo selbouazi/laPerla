@@ -4,7 +4,7 @@ import { Flag, Icon, Logo } from './ui.jsx';
 
 function LangSwitch({ lang, setLang, label, compact = false }) {
   return (
-    <div role="group" aria-label={label} className="flex items-center gap-0.5 rounded-full border border-line bg-cream/70 p-0.5">
+    <div role="group" aria-label={label} className="flex items-center gap-0.5 rounded-full border border-line bg-cream p-0.5">
       {languages.map((l) => {
         const active = l.code === lang;
         return (
@@ -52,15 +52,16 @@ function useActiveSection(ids) {
   return active;
 }
 
-export default function Header({ lang, tx, setLang }) {
+export default function Header({ lang, tx, setLang, home }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(home); // sobre la portada oscura
   const [progress, setProgress] = useState(0);
   const active = useActiveSection(tx.nav.map(([id]) => id));
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
+      const hero = document.getElementById('top');
+      setDark(Boolean(hero) && hero.getBoundingClientRect().bottom > 90);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? window.scrollY / max : 0);
     };
@@ -87,28 +88,28 @@ export default function Header({ lang, tx, setLang }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-        scrolled || open ? 'bg-cream/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md' : 'bg-paper'
+      className={`fixed inset-x-2 top-2 z-50 mx-auto max-w-7xl overflow-hidden rounded-[2rem] border backdrop-blur-xl transition-colors duration-500 sm:inset-x-4 sm:top-4 ${
+        dark && !open ? 'on-dark border-cream/15 bg-ink/35 text-cream' : 'border-line bg-cream/90 text-espresso shadow-[0_20px_50px_-28px_rgb(28_18_12/0.6)]'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-20 lg:px-8">
+      <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-5 lg:h-[4.5rem] lg:ps-7">
         <a href="/#top" className="shrink-0 rounded-md" onClick={() => setOpen(false)}>
-          <Logo />
+          <Logo className={dark && !open ? "[&_*]:!text-cream" : ""} />
         </a>
 
         <nav aria-label={tx.menu} className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-[0.95rem] text-cocoa">
+          <ul className="flex items-center gap-6 text-[0.95rem] xl:gap-8">
             {tx.nav.map(([id, label]) => (
               <li key={id}>
                 <a
                   href={`/#${id}`}
                   aria-current={active === id ? 'location' : undefined}
-                  className={`relative rounded py-2 transition-colors hover:text-terracotta ${active === id ? 'text-espresso' : ''}`}
+                  className={`relative rounded py-2 transition-opacity hover:opacity-100 ${active === id ? '' : 'opacity-85'}`}
                 >
                   {label}
                   <span
                     aria-hidden="true"
-                    className={`absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-terracotta transition-opacity duration-300 ${active === id ? 'opacity-100' : 'opacity-0'}`}
+                    className={`absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current transition-opacity duration-300 ${active === id ? 'opacity-100' : 'opacity-0'}`}
                   />
                 </a>
               </li>
@@ -121,20 +122,20 @@ export default function Header({ lang, tx, setLang }) {
           <div className="hidden sm:block"><LangSwitch lang={lang} setLang={setLang} label={tx.langLabel} /></div>
           <a
             href={`tel:${business.phoneMain.tel}`}
-            className="hidden items-center gap-2 rounded-full px-3 py-2.5 text-sm font-medium text-cocoa transition-colors hover:text-terracotta xl:inline-flex"
+            className="hidden items-center gap-2 rounded-full px-3 py-2.5 text-sm font-medium transition-opacity hover:opacity-80 xl:inline-flex"
           >
             <Icon name="phone" className="h-4 w-4" />
             <span dir="ltr" className="tabular">{business.phoneMain.display}</span>
           </a>
           <a
             href="/#presupuesto"
-            className="hidden items-center gap-2 rounded-full bg-espresso px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-terracotta md:inline-flex"
+            className={`hidden items-center rounded-full px-5 py-2.5 text-sm font-semibold transition-colors md:inline-flex ${dark ? "bg-gold text-ink hover:bg-cream" : "bg-espresso text-cream hover:bg-terracotta"}`}
           >
             {tx.quote}
           </a>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-espresso lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-current/25 lg:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? tx.close : tx.menu}
@@ -146,9 +147,9 @@ export default function Header({ lang, tx, setLang }) {
       </div>
 
       {/* Barra fina de progreso de lectura */}
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-terracotta/70 rtl:origin-right" style={{ transform: `scaleX(${progress})` }} />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gold rtl:origin-right" style={{ transform: `scaleX(${progress})` }} />
 
-      <div id="menu-movil" hidden={!open} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-cream lg:hidden">
+      <div id="menu-movil" hidden={!open} className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line lg:hidden">
         <nav aria-label={tx.menu} className="mx-auto max-w-7xl px-4 pb-6 pt-2 sm:px-6">
           <ul className="divide-y divide-line">
             {tx.nav.map(([id, label]) => (

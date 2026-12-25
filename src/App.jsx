@@ -75,9 +75,9 @@ export default function App() {
         <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-espresso focus:px-4 focus:py-2 focus:text-cream">
           {tx.skip}
         </a>
-        <Header {...ctx} setLang={setLang} />
+        <Header {...ctx} setLang={setLang} home={!page} />
         {page ? (
-          <main id="contenido"><Suspense fallback={null}><Legal page={page} tx={tx} /></Suspense></main>
+          <main id="contenido" className="pt-20"><Suspense fallback={null}><Legal page={page} tx={tx} /></Suspense></main>
         ) : (
         <main id="contenido">
           <Hero {...ctx} />

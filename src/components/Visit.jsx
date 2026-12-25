@@ -1,5 +1,5 @@
 import { business, googleReviewsUrl, googleWriteReviewUrl, mapsDirections, mapsEmbed } from '../content.js';
-import { Eyebrow, Icon, Logo, Reveal, Stars, WhatsAppIcon } from './ui.jsx';
+import { Eyebrow, Icon, Reveal, Stars, WhatsAppIcon } from './ui.jsx';
 import { SocialIcon, activeSocial } from './Social.jsx';
 import { useConsent } from '../consent.jsx';
 import { useMusic, SpeakerIcon } from '../music.jsx';
@@ -20,18 +20,19 @@ export function Reviews({ lang, tx }) {
   const r = tx.reviews;
   const value = lang === 'ar' ? business.rating.valueAr : business.rating.value;
   return (
-    <section id="opiniones" aria-labelledby="opiniones-titulo" className="sheet bg-peach-soft">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8 lg:py-24">
+    <section id="opiniones" aria-labelledby="opiniones-titulo" className="sheet overflow-hidden bg-[#f0c08f]">
+      <div aria-hidden="true" className="zellige absolute inset-0 text-terracotta/15" />
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-24 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8 lg:py-24">
         <Reveal className="lg:col-span-5">
-          <Eyebrow>{r.eyebrow}</Eyebrow>
-          <h2 id="opiniones-titulo" className="mt-4 font-display text-4xl font-medium sm:text-5xl">{r.title}</h2>
+          <Eyebrow className="!text-espresso">{r.eyebrow}</Eyebrow>
+          <h2 id="opiniones-titulo" className="mt-4 font-display text-4xl font-medium sm:text-6xl">{r.title}</h2>
           <a
             href={googleReviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="group mt-8 flex items-center gap-5 rounded-[1.5rem] border border-line bg-cream p-5 shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(46_29_20/0.5)]"
           >
-            <span className="font-display text-6xl font-semibold leading-none text-espresso">{value}</span>
+            <span className="font-display text-7xl font-semibold leading-none text-espresso">{value}</span>
             <span className="flex flex-1 flex-col gap-1">
               <Stars />
               <span className="text-sm text-cocoa">{business.rating.count} {r.count}</span>
@@ -133,7 +134,7 @@ export function Visit({ tx }) {
     <section id="visitanos" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
       <Reveal>
         <Eyebrow>{v.eyebrow}</Eyebrow>
-        <h2 className="mt-4 font-display text-4xl font-medium sm:text-5xl">{v.title}</h2>
+        <h2 className="mt-4 font-display text-4xl font-medium sm:text-6xl lg:text-7xl">{v.title}</h2>
       </Reveal>
       <div className="mt-10 grid gap-6 lg:grid-cols-12">
         <div className="grid gap-5 lg:col-span-5">
@@ -150,16 +151,14 @@ export function Visit({ tx }) {
           {showMap ? (
             <iframe title={v.mapTitle} src={mapsEmbed} className="absolute inset-0 h-full w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-              <svg viewBox="0 0 200 120" className="w-56 text-line" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M0 80 C 50 60, 80 100, 200 70" /><path d="M20 0 L 70 120" /><path d="M140 0 C 130 40, 150 80, 120 120" />
-                <circle cx="104" cy="66" r="9" fill="var(--color-terracotta)" stroke="none" />
-              </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#22305f] p-6 text-center text-cream">
+              <div aria-hidden="true" className="zellige absolute inset-0 text-cream/15" />
+              <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-gold text-ink"><Icon name="pin" className="h-8 w-8" /></span>
               <button type="button" onClick={() => setConsent('accepted')}
-                className="rounded-full border border-espresso/30 bg-cream px-6 py-3 font-medium text-espresso transition-colors hover:border-espresso">
+                className="relative rounded-full border border-espresso/30 bg-cream px-6 py-3 font-medium text-espresso transition-colors hover:border-espresso">
                 {v.showMap}
               </button>
-              <p className="max-w-xs text-xs text-cocoa">{v.mapNote}</p>
+              <p className="relative max-w-xs text-sm text-cream">{v.mapNote}</p>
             </div>
           )}
         </div>
@@ -171,11 +170,12 @@ export function Visit({ tx }) {
 export function Footer({ tx }) {
   const { openSettings } = useConsent();
   return (
-    <footer className="on-dark sheet bg-ink pb-28 pt-20 text-cream/80 md:pb-14">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-start md:justify-between lg:px-8">
+    <footer className="on-dark sheet overflow-hidden bg-ink pb-28 pt-20 text-cream/85">
+      <div aria-hidden="true" className="zellige absolute inset-0 text-gold/[0.1]" />
+      <p aria-hidden="true" dir="ltr" lang="es" className="relative mb-14 whitespace-nowrap bg-gradient-to-b from-[#fffaf2] to-[#d9a555] bg-clip-text text-center font-display text-[19vw] font-semibold leading-[0.85] tracking-[-0.02em] text-transparent">LA PERLA</p>
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-start md:justify-between lg:px-8">
         <div>
-          <span className="[&_*]:!text-cream"><Logo /></span>
-          <p className="mt-4 max-w-xs text-sm">{tx.hero.claim}</p>
+          <p className="max-w-xs font-display text-2xl leading-tight text-cream">{tx.hero.claim}</p>
         </div>
         <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
           {tx.nav.map(([id, label]) => <li key={id}><a href={`/#${id}`} className="hover:text-cream">{label}</a></li>)}
@@ -195,7 +195,7 @@ export function Footer({ tx }) {
           </ul>
         </div>
       </div>
-      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-4 border-t border-cream/15 px-4 pt-6 text-xs text-cream/70 sm:px-6 lg:px-8">
+      <div className="relative mx-auto mt-10 flex max-w-7xl flex-col gap-4 border-t border-cream/15 px-4 pt-6 text-xs text-cream/80 sm:px-6 lg:px-8">
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-cream/85">
           <li><a href="/aviso-legal" className="underline-offset-4 hover:text-cream hover:underline">{tx.legal.notice}</a></li>
           <li><a href="/privacidad" className="underline-offset-4 hover:text-cream hover:underline">{tx.legal.privacy}</a></li>

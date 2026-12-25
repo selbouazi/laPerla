@@ -28,7 +28,7 @@ export function Photo({ name, alt, sizes = '(min-width: 1024px) 30vw, 90vw', cla
       width={width}
       height={height}
       loading={eager ? 'eager' : 'lazy'}
-      fetchPriority={eager ? 'high' : undefined}
+      {...(eager ? { fetchpriority: 'high' } : {})}
       decoding={eager ? 'sync' : 'async'}
       className={`h-full w-full object-cover ${className}`}
     />

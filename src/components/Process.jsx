@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { business, waLink } from '../content.js';
-import { Icon, Reveal, Sprig, WhatsAppIcon } from './ui.jsx';
+import { Icon, Reveal, WhatsAppIcon } from './ui.jsx';
 import { pickNames, useSelection } from '../selection.jsx';
 
 function formatDate(value, lang) {
@@ -92,20 +92,21 @@ export default function Process({ lang, tx }) {
   const p = tx.process;
   return (
     <section id="como-funciona" className="on-dark sheet relative overflow-hidden bg-espresso py-24 text-cream lg:py-32">
-      <Sprig className="pointer-events-none absolute -end-10 top-16 w-80 rotate-12 text-cream/[0.07]" />
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <img src="/img/ev-salon-1200.webp" alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-espresso via-espresso/75 to-espresso" />
+      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
           <Reveal>
             <p className="tracking-eyebrow text-xs font-medium uppercase text-peach">{p.eyebrow}</p>
-            <h2 className="mt-4 font-display text-5xl font-medium leading-[1] tracking-[-0.02em] sm:text-6xl">{p.title}</h2>
+            <h2 className="mt-4 font-display text-5xl font-medium leading-[1] tracking-[-0.02em] sm:text-6xl lg:text-7xl">{p.title}</h2>
           </Reveal>
           <ol className="mt-12">
             {p.steps.map(([title, text], i) => (
               <Reveal as="li" key={title} delay={i * 0.08} className="grid grid-cols-[auto_1fr] gap-6 border-t border-cream/15 py-7">
-                <span className="font-display text-5xl font-light leading-none text-peach tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-display text-5xl font-light leading-none text-gold tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <h3 className="font-display text-[1.7rem] font-medium leading-tight">{title}</h3>
-                  <p className="mt-2 leading-relaxed text-cream/75">{text}</p>
+                  <p className="mt-2 leading-relaxed text-cream/90">{text}</p>
                 </div>
               </Reveal>
             ))}
