@@ -7,6 +7,8 @@ El diseño es oscuro y cálido, con dorado, terracota, azul, azafrán y verde so
 - **Portada:** un arco con el vídeo del salón que al bajar se abre a pantalla completa (`Hero.jsx` y `.portal` en `index.css`).
 - **Monta tu Sabe3:** configurador cuyo fondo toma los colores de la foto elegida (`Configurator.jsx`).
 - **Platos que ruedan:** cuatro platos recortados en círculo, cada uno con su color (`Plates.jsx`).
+- **Calculadora del séptimo día:** del nacimiento a la fecha del Sabe3, que pasa al presupuesto (`SeventhDay.jsx`). Cuenta el día del nacimiento como el primero; se cambia en `src/dates.js`. PENDIENTE: confirmarlo con el cliente.
+- **Galería:** empieza con una foto a pantalla completa que se encoge hasta su sitio (`Gallery.jsx`).
 - **Vitrina:** dos filas de pastas que se cruzan al bajar (`Shop.jsx`).
 
 ## Comandos
@@ -33,6 +35,7 @@ Las fotos y el vídeo originales están en `source/` y no se suben a GitHub porq
 ## Vídeos
 
 - `public/video/salon-ancho.mp4` y `salon-alto.mp4`: bucles de portada a cámara lenta (escritorio y móvil), sin personas, sin sonido y sin subtítulos. Se descargan después de cargar la página.
+- `public/video/sabe3-previa.mp4`: vista previa sin sonido de la sección del vídeo. Solo se descarga al acercarse.
 - `public/video/sabe3-film.mp4`: el vídeo completo con sonido. Solo se descarga cuando alguien le da al play.
 
 Para regenerarlos desde el original (`source/eventos/sabe3-original.mp4`) hace falta ffmpeg:

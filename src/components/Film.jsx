@@ -1,13 +1,29 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { m, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { video } from '../content.js';
 import { useMusic } from '../music.jsx';
-import { Reveal, Sprig } from './ui.jsx';
+import { Reveal } from './ui.jsx';
 
 /** El vídeo completo del Sabe3. No se descarga hasta que alguien le da al play. */
 export default function Film({ tx }) {
   const f = tx.film;
   const ref = useRef(null);
   const [started, setStarted] = useState(false);
+  const frame = useRef(null);
+  const [near, setNear] = useState(false);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'center center'] });
+  const rotateX = useTransform(scrollYProgress, [0, 1], [38, 0]);
+  const rotateZ = useTransform(scrollYProgress, [0, 1], [-9, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.78, 1]);
+
+  // La vista previa (sin sonido) solo se descarga al acercarse
+  useEffect(() => {
+    if (reduce || !frame.current) return undefined;
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: '200px' });
+    io.observe(frame.current);
+    return () => io.disconnect();
+  }, [reduce]);
   const { playing: musicOn, toggle: toggleMusic } = useMusic();
 
   const play = () => {
@@ -37,8 +53,8 @@ export default function Film({ tx }) {
         </Reveal>
 
         <Reveal className="relative lg:col-span-6 xl:col-span-7" delay={0.1}>
-          <Sprig className="pointer-events-none absolute -top-10 start-1/2 w-48 -translate-x-1/2 text-peach/25 rtl:translate-x-1/2" />
-          <div className="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-[2.5rem] border border-cream/15 bg-espresso p-2 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)]">
+          <div ref={frame} style={{ perspective: 1300 }}>
+          <m.div style={reduce || started ? undefined : { rotateX, rotateZ, scale }} className="relative mx-auto w-full max-w-[380px] overflow-hidden rounded-[2.5rem] border border-cream/15 bg-espresso p-2 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)]">
             <div className="relative aspect-[9/16] overflow-hidden rounded-[2rem] bg-black">
               <video
                 ref={ref}
@@ -53,15 +69,19 @@ export default function Film({ tx }) {
               {!started && (
                 <img src={video.filmPoster} alt="" loading="lazy" decoding="async" width="600" height="1066" className="absolute inset-0 h-full w-full object-cover" />
               )}
+              {!started && near && (
+                <video src={video.preview} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} className="absolute inset-0 h-full w-full object-cover" />
+              )}
               {!started && (
-                <button type="button" onClick={play} className="group absolute inset-0 flex flex-col items-center justify-end gap-4 bg-gradient-to-t from-black/70 via-black/10 to-transparent p-6 text-cream">
-                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-cream text-espresso shadow-xl transition-transform duration-300 motion-safe:group-hover:scale-105">
+                <button type="button" onClick={play} className="group absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-6 text-cream">
+                  <span className="play-ring relative flex h-24 w-24 items-center justify-center rounded-full bg-gold text-ink shadow-xl transition-transform duration-300 motion-safe:group-hover:scale-105">
                     <svg viewBox="0 0 24 24" className="ms-1 h-7 w-7" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
                   </span>
                   <span className="font-medium">{f.play}</span>
                 </button>
               )}
             </div>
+          </m.div>
           </div>
           <p className="mt-4 text-center text-sm text-cream/85">{f.note}</p>
         </Reveal>

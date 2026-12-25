@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { images } from '../content.js';
-import { Eyebrow, Icon, Photo, Reveal } from './ui.jsx';
+import { Icon } from './ui.jsx';
 
 /** Visor de fotos a pantalla completa (dialog nativo: Esc y foco atrapado de serie). */
 function Lightbox({ g, index, setIndex }) {
@@ -86,77 +86,88 @@ function Lightbox({ g, index, setIndex }) {
   );
 }
 
-function Tile({ img, alt, zoom, onOpen, ratio }) {
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label={`${zoom}: ${alt}`}
-      className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[1.5rem] transition duration-500 ease-out hover:shadow-[0_28px_50px_-24px_rgb(28_18_12/0.6)]"
-    >
-      <div className={ratio}>
-        <Photo name={img} alt="" sizes="(min-width: 1024px) 30vw, 46vw" className="transition-transform duration-[900ms] ease-out motion-safe:group-hover:scale-110" />
-      </div>
-      <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/0 transition-colors duration-500 group-hover:bg-ink/25">
-        <span className="flex h-12 w-12 scale-75 items-center justify-center rounded-full bg-cream/95 text-espresso opacity-0 shadow-lg transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
-          <Icon name="zoom" className="h-5 w-5" />
-        </span>
-      </span>
-    </button>
-  );
-}
+const BIG = 0; // foto que empieza a pantalla completa
+const ease = (t) => t * t * (3 - 2 * t);
 
-const RATIOS = ['aspect-[3/4]', 'aspect-[4/5]', 'aspect-square', 'aspect-[4/5]', 'aspect-[3/4]'];
-
-/** Galería en tres columnas que se desplazan a distinta velocidad (profundidad al hacer scroll). */
+/**
+ * Galería: empieza con una foto a pantalla completa que, al bajar, se encoge
+ * hasta ocupar su sitio en el mosaico mientras aparecen las demás.
+ */
 export default function Gallery({ tx }) {
   const g = tx.gallery;
   const section = useRef(null);
+  const grid = useRef(null);
+  const big = useRef(null);
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(null);
+  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
+  const [geo, setGeo] = useState({ s: 3, x: 0, y: 0, ox: 0, oy: 0 });
   const lastTrigger = useRef(null);
   const setIdx = useCallback((v) => {
     setIndex(v);
-    if (v === null) requestAnimationFrame(() => lastTrigger.current?.focus());
+    if (v === null) requestAnimationFrame(() => lastTrigger.current?.focus({ preventScroll: true }));
   }, []);
 
-  const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] });
-  const y0 = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const y1 = useTransform(scrollYProgress, [0, 1], [-50, 110]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [90, -90]);
-  const ys = [y0, y1, y2];
+  // Cuánto hay que ampliar y mover el mosaico para que la foto grande llene la pantalla
+  useEffect(() => {
+    const measure = () => {
+      setWide(window.matchMedia('(min-width: 1024px)').matches);
+      const b = big.current, r = grid.current;
+      if (!b || !r) return;
+      const cx = b.offsetLeft + b.offsetWidth / 2, cy = b.offsetTop + b.offsetHeight / 2;
+      const W = document.documentElement.clientWidth, H = window.innerHeight;
+      setGeo({ s: Math.max(W / b.offsetWidth, H / b.offsetHeight) * 1.04, x: W / 2 - (r.offsetLeft + cx), y: H / 2 - (r.offsetTop + cy), ox: cx, oy: cy });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(grid.current);
+    window.addEventListener('resize', measure);
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
+  }, [wide]);
 
-  const tiles = images.gallery.map((img, i) => ({ img, i }));
-  const cols = [0, 1, 2].map((c) => tiles.filter((t) => t.i % 3 === c));
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
+  const p = useTransform(scrollYProgress, (v) => 1 - ease(Math.min(1, Math.max(0, (v - 0.12) / 0.7))));
+  const scale = useTransform(p, (v) => 1 + (geo.s - 1) * v);
+  const x = useTransform(p, (v) => geo.x * v);
+  const y = useTransform(p, (v) => geo.y * v);
+  const title = useTransform(p, [1, 0.8], [1, 0]);
+  const radius = useTransform(p, (v) => 24 / (1 + (geo.s - 1) * v));
+
   const open = (i) => (e) => { lastTrigger.current = e.currentTarget; setIndex(i); };
+  // Columnas del mosaico: [foto, altura relativa]
+  const cols = wide
+    ? [[[1, 1.1], [5, 0.9]], [[3, 0.8], [6, 1.2]], [[BIG, 2.6], [8, 1]], [[2, 1.2], [9, 0.8]], [[4, 0.9], [7, 1.1]]]
+    : [[[1, 1.2], [3, 0.9], [6, 1]], [[2, 0.9], [BIG, 2], [8, 0.9]], [[5, 1], [4, 0.9], [7, 1.2]]];
 
   return (
-    <section aria-labelledby="galeria-titulo" ref={section} className="sheet overflow-hidden bg-cream py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal className="max-w-2xl">
-          <Eyebrow>{g.eyebrow}</Eyebrow>
-          <h2 id="galeria-titulo" className="mt-4 font-display text-4xl font-medium leading-[1.02] tracking-[-0.02em] sm:text-5xl lg:text-6xl">{g.title}</h2>
-        </Reveal>
-
-        {/* Escritorio: tres columnas con parallax */}
-        <div className="mt-14 hidden grid-cols-3 gap-6 lg:grid">
+    <section id="galeria" aria-labelledby="galeria-titulo" ref={section} className="on-dark relative z-10 bg-ink text-cream" style={{ height: reduce ? undefined : '260svh' }}>
+      <div className={`${reduce ? 'relative' : 'sticky top-0'} h-svh overflow-hidden`}>
+        <m.div
+          ref={grid}
+          style={reduce ? undefined : { x, y, scale, transformOrigin: `${geo.ox}px ${geo.oy}px` }}
+          className="absolute inset-x-2 bottom-[5.5rem] top-[5.5rem] flex gap-2 md:bottom-4 md:top-[6.5rem] lg:inset-x-4 lg:gap-4"
+        >
           {cols.map((col, c) => (
-            <m.div key={c} style={reduce ? undefined : { y: ys[c] }} className={`flex flex-col gap-6 ${c === 1 ? 'pt-16' : ''}`}>
-              {col.map(({ img, i }) => (
-                <Tile key={img} img={img} alt={g.alts[i]} zoom={g.zoom} onOpen={open(i)} ratio={RATIOS[i % RATIOS.length]} />
+            <div key={c} className={`flex min-w-0 flex-col gap-2 lg:gap-4 ${c === (wide ? 2 : 1) ? 'flex-[1.6]' : 'flex-1'}`}>
+              {col.map(([i, h]) => (
+                <m.div key={i} ref={i === BIG ? big : undefined} style={{ flex: `${h} 1 0`, borderRadius: reduce ? 24 : radius }} className="min-h-0 overflow-hidden">
+                  <button type="button" onClick={open(i)} aria-label={`${g.zoom}: ${g.alts[i]}`} className="group relative block h-full w-full cursor-zoom-in">
+                    <img
+                      src={`/img/${images.gallery[i]}-800.webp`}
+                      srcSet={`/img/${images.gallery[i]}-400.webp 400w, /img/${images.gallery[i]}-800.webp 800w, /img/${images.gallery[i]}-1200.webp 1200w`}
+                      sizes={i === BIG ? '100vw' : '(min-width: 1024px) 18vw, 28vw'} alt="" loading="lazy" decoding="async" width="800" height="1000"
+                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-out motion-safe:group-hover:scale-110"
+                    />
+                  </button>
+                </m.div>
               ))}
-            </m.div>
+            </div>
           ))}
-        </div>
-
-        {/* Móvil y tableta: dos columnas */}
-        <div className="mt-10 columns-2 gap-4 lg:hidden">
-          {tiles.map(({ img, i }) => (
-            <Reveal key={img} delay={(i % 2) * 0.05} className="mb-4 break-inside-avoid">
-              <Tile img={img} alt={g.alts[i]} zoom={g.zoom} onOpen={open(i)} ratio={RATIOS[i % RATIOS.length]} />
-            </Reveal>
-          ))}
-        </div>
+        </m.div>
+        <m.div style={reduce ? undefined : { opacity: title }} className={`pointer-events-none flex flex-col items-center justify-center px-5 text-center ${reduce ? 'sr-only' : 'absolute inset-0 bg-ink/60'}`}>
+          <p className="tracking-eyebrow text-xs font-medium uppercase text-cream">{g.eyebrow}</p>
+          <h2 id="galeria-titulo" className="mt-4 max-w-5xl font-display text-6xl font-medium leading-[0.95] tracking-[-0.025em] sm:text-8xl lg:text-[8.5rem]">{g.title}</h2>
+        </m.div>
       </div>
       <Lightbox g={g} index={index} setIndex={setIdx} />
     </section>

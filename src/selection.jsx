@@ -17,6 +17,7 @@ function readStored() {
 
 export function SelectionProvider({ children }) {
   const [picks, setPicks] = useState(readStored);
+  const [day, setDay] = useState(''); // fecha que sale de la calculadora del séptimo día
 
   const save = (next) => {
     try { sessionStorage.setItem(KEY, JSON.stringify(next)); } catch { /* sin almacenamiento */ }
@@ -26,7 +27,7 @@ export function SelectionProvider({ children }) {
   const toggle = useCallback((id) => setPicks((p) => save(p.includes(id) ? p.filter((x) => x !== id) : [...p, id])), []);
   const remove = useCallback((id) => setPicks((p) => save(p.filter((x) => x !== id))), []);
 
-  const value = useMemo(() => ({ picks, toggle, remove, has: (id) => picks.includes(id) }), [picks, toggle, remove]);
+  const value = useMemo(() => ({ picks, toggle, remove, has: (id) => picks.includes(id), day, setDay }), [picks, toggle, remove, day]);
   return <SelectionContext.Provider value={value}>{children}</SelectionContext.Provider>;
 }
 

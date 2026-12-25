@@ -1,17 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
 import { Sprig } from './ui.jsx';
+import SeventhDay from './SeventhDay.jsx';
 
 /**
  * Texto que se rellena palabra a palabra al hacer scroll (idea tomada de Orvante):
  * las palabras pasan de un marrón apagado a crema en orden de lectura.
  */
-export default function Manifesto({ tx }) {
+export default function Manifesto({ lang, tx }) {
   const m = tx.manifesto;
-  const section = useRef(null);
+  const text = useRef(null);
   const words = useRef([]);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: section, offset: ['start 0.75', 'end 0.6'] });
+  const { scrollYProgress } = useScroll({ target: text, offset: ['start 0.8', 'end 0.45'] });
   const list = m.text.split(' ');
 
   const paint = (p) => {
@@ -28,7 +29,7 @@ export default function Manifesto({ tx }) {
   useEffect(() => { paint(reduce ? 1 : scrollYProgress.get()); }, [reduce, tx]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <section id="sabe3" ref={section} className="on-dark sheet overflow-hidden bg-[#87391b] px-5 py-32 text-cream sm:px-8 lg:py-48">
+    <section id="sabe3" className="on-dark sheet overflow-hidden bg-[#87391b] px-5 py-32 text-cream sm:px-8 lg:py-48">
       <div aria-hidden="true" className="zellige absolute inset-0 text-cream/[0.1] [mask-composite:intersect]" />
       <div className="relative mx-auto max-w-5xl text-center">
         <p className="tracking-eyebrow inline-flex items-center gap-3 text-xs font-medium uppercase text-cream">
@@ -36,7 +37,7 @@ export default function Manifesto({ tx }) {
           {m.eyebrow}
           <Sprig className="h-3 w-10 -scale-x-100 text-peach/80" />
         </p>
-        <p className="mt-10 font-display text-[1.9rem] font-medium leading-[1.25] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[4rem] lg:leading-[1.15]">
+        <p ref={text} className="mt-10 font-display text-[1.9rem] font-medium leading-[1.25] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[4rem] lg:leading-[1.15]">
           {list.map((w, i) => (
             <span key={`${i}-${w}`} ref={(el) => { words.current[i] = el; }} style={{ opacity: 1 }}>
               {w}{i < list.length - 1 ? ' ' : ''}
@@ -44,6 +45,7 @@ export default function Manifesto({ tx }) {
           ))}
         </p>
         <p className="mt-12 font-display text-xl italic text-cream sm:text-2xl">«{m.quote}»</p>
+        <SeventhDay lang={lang} tx={tx} />
       </div>
     </section>
   );

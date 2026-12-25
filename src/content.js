@@ -64,6 +64,7 @@ export const waLink = (text) => `https://wa.me/${business.whatsapp.wa}?text=${en
 export const video = {
   wide: '/video/salon-ancho.mp4', widePoster: '/video/salon-ancho.webp',
   tall: '/video/salon-alto.mp4', tallPoster: '/video/salon-alto.webp',
+  preview: '/video/sabe3-previa.mp4',
   film: '/video/sabe3-film.mp4', filmPoster: '/video/sabe3-film-poster.webp',
 };
 
@@ -105,6 +106,10 @@ export const t = {
       eyebrow: 'El Sabe3',
       text: 'Al séptimo día, la familia se reúne para dar la bienvenida al bebé y celebrar su nombre. Es un día que no se repite. Por eso lo preparamos entero: el salón, la decoración, las mesas y la comida, con el sabor de casa.',
       quote: 'Recuerda: no celebramos un día cualquiera.',
+    },
+    seventh: {
+      ask: '¿Qué día nació tu bebé?', result: 'El séptimo día es', cta: 'Pedir presupuesto para ese día',
+      note: 'Contamos el día del nacimiento como el primero. Si vuestra familia lo cuenta de otra forma, cambiad la fecha en el presupuesto.',
     },
     monta: {
       eyebrow: 'Monta tu Sabe3', title: 'Elige lo que quieres para tu día',
@@ -280,6 +285,10 @@ export const t = {
       text: 'Al setè dia, la família es reuneix per donar la benvinguda al nadó i celebrar el seu nom. És un dia que no es repeteix. Per això el preparem sencer: la sala, la decoració, les taules i el menjar, amb el gust de casa.',
       quote: 'Recorda: no celebrem un dia qualsevol.',
     },
+    seventh: {
+      ask: 'Quin dia va néixer el teu nadó?', result: 'El setè dia és', cta: 'Demana pressupost per a aquell dia',
+      note: 'Comptem el dia del naixement com el primer. Si la vostra família ho compta d’una altra manera, canvieu la data al pressupost.',
+    },
     monta: {
       eyebrow: 'Munta el teu Sabe3', title: 'Tria el que vols per al teu dia',
       body: 'Recorre cada categoria, mira les nostres fotos reals i afegeix el que t’agradi. Ho passem al teu pressupost.',
@@ -453,6 +462,10 @@ export const t = {
       eyebrow: 'السبوع',
       text: 'في اليوم السابع تجتمع العائلة لاستقبال المولود والاحتفال باسمه. إنه يوم لا يتكرر، ولذلك نحضّره كاملًا: القاعة والديكور والموائد والطعام، بنكهة البيت.',
       quote: 'تذكّر: نحن لا نحتفل بيوم عادي.',
+    },
+    seventh: {
+      ask: 'متى وُلد مولودك؟', result: 'اليوم السابع هو', cta: 'اطلب عرض سعر لهذا اليوم',
+      note: 'نحسب يوم الولادة اليومَ الأول. إن كانت عائلتكم تحسبه بطريقة أخرى، غيّروا التاريخ في طلب عرض السعر.',
     },
     monta: {
       eyebrow: 'جهّز سبوعك', title: 'اختر ما تريده ليومك',

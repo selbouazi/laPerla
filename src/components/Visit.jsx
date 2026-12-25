@@ -20,68 +20,38 @@ export function Reviews({ lang, tx }) {
   const r = tx.reviews;
   const value = lang === 'ar' ? business.rating.valueAr : business.rating.value;
   return (
-    <section id="opiniones" aria-labelledby="opiniones-titulo" className="sheet overflow-hidden bg-[#f0c08f]">
+    <section id="opiniones" aria-labelledby="opiniones-titulo" className="sheet overflow-hidden bg-[#f0c08f] text-ink">
       <div aria-hidden="true" className="zellige absolute inset-0 text-terracotta/15" />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-24 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8 lg:py-24">
-        <Reveal className="lg:col-span-5">
-          <Eyebrow className="!text-espresso">{r.eyebrow}</Eyebrow>
-          <h2 id="opiniones-titulo" className="mt-4 font-display text-4xl font-medium sm:text-6xl">{r.title}</h2>
-          <a
-            href={googleReviewsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-8 flex items-center gap-5 rounded-[1.5rem] border border-line bg-cream p-5 shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(46_29_20/0.5)]"
-          >
-            <span className="font-display text-7xl font-semibold leading-none text-espresso">{value}</span>
-            <span className="flex flex-1 flex-col gap-1">
-              <Stars />
-              <span className="text-sm text-cocoa">{business.rating.count} {r.count}</span>
-              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-terracotta">
-                <GoogleG className="h-4 w-4" />
-                {r.seeAll}
-                <Icon name="arrow" className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1 rtl:-scale-x-100 motion-safe:rtl:group-hover:-translate-x-1" />
-              </span>
+      <div className="relative mx-auto max-w-7xl px-5 py-24 text-center sm:px-8 lg:py-32">
+        <Reveal>
+          <h2 id="opiniones-titulo" className="tracking-eyebrow text-xs font-medium uppercase">{r.title}</h2>
+          <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="group mt-4 inline-flex flex-col items-center">
+            <span className="font-display text-[11rem] font-semibold leading-[0.85] tracking-[-0.04em] transition-transform duration-500 motion-safe:group-hover:scale-105 sm:text-[17rem] lg:text-[22rem]" dir="ltr">{value}</span>
+            <Stars className="mt-10 lg:mt-16 !text-ink [&_svg]:h-7 [&_svg]:w-7" />
+            <span className="mt-3 inline-flex items-center gap-2 text-lg font-medium underline decoration-ink/30 underline-offset-8 group-hover:decoration-ink">
+              <GoogleG /> {business.rating.count} {r.count}
             </span>
           </a>
-          <a
-            href={googleWriteReviewUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-espresso px-6 py-3.5 font-medium text-cream transition duration-300 hover:bg-terracotta motion-safe:hover:-translate-y-0.5 sm:w-auto"
-          >
-            <Icon name="star" className="h-4 w-4" />
-            {r.write}
-          </a>
         </Reveal>
-
-        <div className="lg:col-span-7">
-          <ul className="grid gap-4">
-            {business.reviews.map((rv, i) => (
-              <Reveal as="li" key={rv.text} delay={i * 0.06}>
-                <figure className="rounded-[1.5rem] bg-cream p-6 shadow-sm sm:p-8">
-                  <Stars />
-                  <blockquote lang="es" dir="ltr" className="mt-4 font-display text-2xl italic leading-snug text-espresso sm:text-3xl">
-                    «{rv.text}»
-                  </blockquote>
-                  <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-cocoa">
-                    <span className="inline-flex items-center gap-2"><GoogleG className="h-4 w-4" />{rv.author ? `${rv.author} · ` : ''}{r.source}</span>
-                    <a href={rv.url || googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-terracotta underline underline-offset-4">
-                      {r.ratingLink}
-                    </a>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </ul>
-          <Reveal className="mt-6" delay={0.1}>
-            <p className="text-sm font-medium text-espresso">{r.topics}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {business.google.topics.map((tp) => (
-                <li key={tp} className="rounded-full border border-terracotta/25 bg-cream px-4 py-1.5 text-sm text-cocoa">{r.topicNames[tp]}</li>
-              ))}
-            </ul>
+        {business.reviews.map((rv, i) => (
+          <Reveal key={rv.text} delay={i * 0.06}>
+            <figure className="mx-auto mt-14 max-w-4xl">
+              <blockquote lang="es" dir="ltr" className="font-display text-4xl font-medium italic leading-[1.1] sm:text-6xl">«{rv.text}»</blockquote>
+              <figcaption className="mt-5">{rv.author ? `${rv.author} · ` : ''}{rv.url ? <a href={rv.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{r.source}</a> : r.source}</figcaption>
+            </figure>
           </Reveal>
-        </div>
+        ))}
+        <Reveal className="mt-12 flex flex-col items-center gap-8" delay={0.1}>
+          <a href={googleWriteReviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-medium text-cream transition-colors hover:bg-terracotta">
+            <Icon name="star" className="h-4 w-4" />{r.write}
+          </a>
+          <div>
+            <p className="font-medium">{r.topics}</p>
+            <ul className="mt-3 flex flex-wrap justify-center gap-2">
+              {business.google.topics.map((tp) => <li key={tp} className="rounded-full bg-cream px-5 py-2 text-espresso">{r.topicNames[tp]}</li>)}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

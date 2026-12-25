@@ -3,6 +3,7 @@ import Manifesto from './Manifesto.jsx';
 import Configurator from './Configurator.jsx';
 import { SelectionProvider } from '../selection.jsx';
 import Plates from './Plates.jsx';
+import Ribbon from './Ribbon.jsx';
 import Film from './Film.jsx';
 import Gallery from './Gallery.jsx';
 import Process from './Process.jsx';
@@ -24,6 +25,7 @@ export default function Below(ctx) {
       <Plates {...ctx} />
       <Film {...ctx} />
       <Gallery {...ctx} />
+      <Ribbon {...ctx} />
       <Process {...ctx} />
       <Reviews {...ctx} />
       <Shop {...ctx} />

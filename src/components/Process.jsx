@@ -1,20 +1,17 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { m, useScroll } from 'motion/react';
 import { business, waLink } from '../content.js';
 import { Icon, Reveal, WhatsAppIcon } from './ui.jsx';
+import { formatDate } from '../dates.js';
 import { pickNames, useSelection } from '../selection.jsx';
-
-function formatDate(value, lang) {
-  if (!value) return '';
-  const [y, mo, d] = value.split('-').map(Number);
-  return new Date(y, mo - 1, d).toLocaleDateString(lang === 'ar' ? 'ar-MA' : `${lang}-ES`, { day: 'numeric', month: 'long', year: 'numeric' });
-}
 
 function QuoteForm({ lang, tx }) {
   const f = tx.process.form;
   const id = useId();
   const [data, setData] = useState({ name: '', date: '', guests: '', message: '' });
   const set = (k) => (e) => setData((d) => ({ ...d, [k]: e.target.value }));
-  const { picks, remove } = useSelection();
+  const { picks, remove, day } = useSelection();
+  useEffect(() => { if (day) setData((d) => ({ ...d, date: day })); }, [day]);
   const names = pickNames(tx);
   const chosen = picks.filter((id) => names[id]);
 
@@ -90,6 +87,8 @@ function QuoteForm({ lang, tx }) {
 /** Cómo funciona + formulario de presupuesto (WhatsApp). */
 export default function Process({ lang, tx }) {
   const p = tx.process;
+  const list = useRef(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ['start 0.75', 'end 0.55'] });
   return (
     <section id="como-funciona" className="on-dark sheet relative overflow-hidden bg-espresso py-24 text-cream lg:py-32">
       <img src="/img/ev-salon-1200.webp" alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30" />
@@ -100,10 +99,14 @@ export default function Process({ lang, tx }) {
             <p className="tracking-eyebrow text-xs font-medium uppercase text-peach">{p.eyebrow}</p>
             <h2 className="mt-4 font-display text-5xl font-medium leading-[1] tracking-[-0.02em] sm:text-6xl lg:text-7xl">{p.title}</h2>
           </Reveal>
-          <ol className="mt-12">
+          <ol ref={list} className="relative mt-12 ps-10 sm:ps-14">
+            {/* Línea que se va llenando al bajar */}
+            <li aria-hidden="true" className="absolute inset-y-4 start-2 w-0.5 list-none rounded-full bg-cream/20 sm:start-4">
+              <m.span style={{ scaleY: scrollYProgress }} className="block h-full w-full origin-top rounded-full bg-gold shadow-[0_0_18px_rgb(227_184_115/0.8)]" />
+            </li>
             {p.steps.map(([title, text], i) => (
-              <Reveal as="li" key={title} delay={i * 0.08} className="grid grid-cols-[auto_1fr] gap-6 border-t border-cream/15 py-7">
-                <span className="font-display text-5xl font-light leading-none text-gold tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <Reveal as="li" key={title} delay={i * 0.08} className="grid grid-cols-[auto_1fr] gap-6 py-7">
+                <span className="font-display text-6xl font-light leading-none text-gold tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <h3 className="font-display text-[1.7rem] font-medium leading-tight">{title}</h3>
                   <p className="mt-2 leading-relaxed text-cream/90">{text}</p>

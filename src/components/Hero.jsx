@@ -31,6 +31,16 @@ export function Hero({ lang, tx }) {
     return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
   }, []);
 
+  // Con ratón: una luz enciende el mosaico alrededor del cursor y el conjunto se mueve un poco
+  const onMove = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const st = section.current.style;
+    st.setProperty('--mx', `${e.clientX}px`);
+    st.setProperty('--my', `${e.clientY}px`);
+    st.setProperty('--dx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+    st.setProperty('--on', 1);
+  };
+
   // El vídeo se descarga cuando la página ya ha cargado; antes se ve su primer fotograma
   useEffect(() => {
     const v = vid.current;
@@ -49,10 +59,11 @@ export function Hero({ lang, tx }) {
   const rating = lang === 'ar' ? business.rating.valueAr : business.rating.value;
 
   return (
-    <section id="top" ref={section} className="portal on-dark bg-ink text-cream">
+    <section id="top" ref={section} onPointerMove={onMove} className="portal on-dark bg-ink text-cream">
       <div className="portal-stage">
         <div aria-hidden="true" className="portal-glow" />
         <div aria-hidden="true" className="zellige portal-tiles text-gold" />
+        <div aria-hidden="true" className="portal-spot"><div className="zellige absolute inset-0 text-gold" /></div>
         {[1, 2, 3, 4].map((i) => <span key={i} aria-hidden="true" className="portal-ring" style={{ '--i': i }} />)}
 
         <div className="portal-window">
