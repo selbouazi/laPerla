@@ -3,10 +3,10 @@ import { m, useReducedMotion, useScroll, useTransform } from 'motion/react';
 
 // Foto recortada en círculo y color que inunda la pantalla con cada plato
 const PLATES = [
-  { img: 'plate-pollo', bg: '#7a2f17' },
-  { img: 'plate-pastela', bg: '#22305f' },
-  { img: 'plate-fideos', bg: '#8a5410' },
-  { img: 'plate-gambas', bg: '#28492f' },
+  { img: 'plato-pollo', bg: '#7a2f17' },
+  { img: 'plato-pastela', bg: '#22305f' },
+  { img: 'plato-fideos', bg: '#8a5410' },
+  { img: 'plato-gambas', bg: '#28492f' },
 ];
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -19,7 +19,7 @@ const step = (v) => {
 
 function PlateImg({ img, name }) {
   return (
-    <img src={`/img/${img}-900.webp`} srcSet={`/img/${img}-500.webp 500w, /img/${img}-900.webp 900w`} sizes="(min-width: 1024px) 52vw, 96vw"
+    <img src={`/img/${img}-900.webp`} srcSet={[600, 900, 1200].map((w) => `/img/${img}-${w}.webp ${w}w`).join(', ')} sizes="(min-width: 1024px) 52vw, 96vw"
       alt={name} width="900" height="900" loading="lazy" decoding="async" className="aspect-square w-full" draggable="false" />
   );
 }
