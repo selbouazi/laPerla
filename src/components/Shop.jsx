@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { m, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { business, images, waLink } from '../content.js';
-import { Eyebrow, Photo, Reveal, WhatsAppIcon } from './ui.jsx';
+import { Eyebrow, Reveal, WhatsAppIcon } from './ui.jsx';
 import { OpenBadge } from './Visit.jsx';
 
 /** Vitrina a todo el ancho: dos filas de pastas que se cruzan al hacer scroll. */
@@ -59,10 +59,11 @@ export default function Shop({ tx }) {
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <Reveal as="article" id="panaderia" className="on-dark group relative flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-[2.5rem] p-7 text-cream sm:p-10">
-            <div className="absolute inset-0"><Photo name="pan-2" alt={s.bread.alts[1]} sizes="(min-width: 1024px) 45vw, 90vw" className="transition-transform duration-[1200ms] motion-safe:group-hover:scale-105" /></div>
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
-            <h3 className="relative font-display text-5xl font-medium">{s.bread.title}</h3>
+          <Reveal as="article" id="panaderia" className="on-dark relative flex min-h-[26rem] flex-col overflow-hidden rounded-[2.5rem] bg-[#7a4a0e] p-7 text-cream sm:p-10">
+            <div aria-hidden="true" className="zellige absolute inset-0 text-cream/[0.1]" />
+            <p className="relative font-display text-[8rem] font-medium leading-[0.8] text-gold sm:text-[10rem]" dir="ltr" aria-hidden="true">8:00</p>
+            <OpenBadge hours={business.hoursBakery} status={tx.visit.status} className="relative mt-6 self-start" />
+            <h3 className="relative mt-4 font-display text-4xl font-medium">{s.bread.title}</h3>
             <p className="relative mt-2 max-w-md leading-relaxed text-cream">{s.bread.text}</p>
           </Reveal>
 

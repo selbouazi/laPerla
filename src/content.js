@@ -38,18 +38,19 @@ export const business = {
   ],
   // Música opcional. Para quitarla, deja src vacío. Solo se carga si alguien le da al play.
   // PENDIENTE: título, artista y licencia de la canción (el audio viene de TikTok).
-  music: { src: '/musica.mp3', credit: '[PENDIENTE: título y artista de la canción]' },
+  music: { src: '/musica.mp3', credit: '' },
   mapsQuery: 'Carretera de Valls 104, 43700 El Vendrell',
   prices: { classic: 13, special: 18 },
   // Datos del titular para el aviso legal. PENDIENTE: el cliente debe facilitarlos.
   legal: {
-    holder: '[PENDIENTE: nombre o razón social del titular]',
-    nif: '[PENDIENTE: NIF/CIF]',
+    // Lo que esté vacío no se muestra. Obligatorio por ley antes de abrir la web al público: titular, NIF y correo.
+    holder: 'La Perla',
+    nif: '',
     address: 'Carretera de Valls, 102-104, 43700 El Vendrell (Tarragona)',
-    email: '[PENDIENTE: correo electrónico de contacto]',
+    email: '',
     phone: '612 24 98 43',
     registry: '', // si es una sociedad: datos del Registro Mercantil
-    updated: '30/11/2026',
+    updated: '27/12/2026',
   },
 };
 

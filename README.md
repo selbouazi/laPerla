@@ -7,7 +7,7 @@ El diseño es oscuro y cálido, con dorado, terracota, azul, azafrán y verde so
 - **Portada:** un arco con el vídeo del salón que al bajar se abre a pantalla completa (`Hero.jsx` y `.portal` en `index.css`).
 - **Monta tu Sabe3:** configurador cuyo fondo toma los colores de la foto elegida (`Configurator.jsx`).
 - **Platos que ruedan:** cuatro platos recortados en círculo, cada uno con su color (`Plates.jsx`).
-- **Calculadora del séptimo día:** del nacimiento a la fecha del Sabe3, que pasa al presupuesto (`SeventhDay.jsx`). Cuenta el día del nacimiento como el primero; se cambia en `src/dates.js`. PENDIENTE: confirmarlo con el cliente.
+- **Calculadora del séptimo día:** del nacimiento a la fecha del Sabe3, que pasa al presupuesto (`SeventhDay.jsx`). Cuenta el día del nacimiento como el primero; se cambia en `src/dates.js`.
 - **Galería:** empieza con una foto a pantalla completa que se encoge hasta su sitio (`Gallery.jsx`).
 - **Vitrina:** dos filas de pastas que se cruzan al bajar (`Shop.jsx`).
 
@@ -51,31 +51,28 @@ La canción está en `public/musica.mp3` y se controla desde `business.music` en
 - Nunca suena sola. Se pone con el altavoz de la píldora de la portada, con el botón «Música» (escritorio) o desde la barra inferior (móvil).
 - No se descarga hasta que alguien pulsa play, así que no afecta a la velocidad.
 - **Para quitarla:** deja `src: ''`. Los botones desaparecen solos.
-- **Para cambiarla:** sustituye `public/musica.mp3` y actualiza `credit`, que se muestra en el pie.
+- **Para cambiarla:** sustituye `public/musica.mp3` y actualiza `credit`; si tiene texto, se muestra en el pie.
 
 ## Dónde cambiar las cosas
 
 - Textos, teléfonos, horarios, precios, redes y traducciones: `src/content.js`.
 - Qué foto va en cada sitio: `scripts/images.mjs` (y `images` en `src/content.js`), y después `npm run images`.
 - Colores, tipografías y la animación de la portada: `src/index.css` y `src/components/Hero.jsx`.
-- Metaetiquetas, JSON-LD y dominio: `index.html`.
+- Metaetiquetas y JSON-LD: `index.html`. El dominio se pone solo.
 
 ## Desplegar en Vercel
 
 1. El repositorio está en GitHub (`selbouazi/laPerla`). La web publicada sale de `main`; se trabaja en `integracion`.
 2. En vercel.com, elige *Add New → Project*, importa el repositorio y deja la configuración que detecta: framework Vite, build `npm run build` y salida `dist`.
-3. Si hay dominio propio, se añade en *Settings → Domains*. Después hay que cambiar `laperla-elvendrell.vercel.app` en `index.html` (canonical, `og:image` y JSON-LD) por el dominio real.
+3. Si hay dominio propio, se añade en *Settings → Domains*. No hay que tocar código: la dirección se pone sola al publicar (ver `vite.config.js`).
 
-## Pendientes
+## Antes de abrirla al público
 
-- **Música:** el audio viene de TikTok. Falta saber título y artista para el crédito y confirmar que se puede usar (si es una canción comercial, puede necesitar licencia). Mientras tanto el pie muestra «[PENDIENTE]».
-- **Nombre de un bebé en las fotos:** en la decoración y en una tarjeta de mesa se lee «Bautizo Iyad». Conviene confirmar que esa familia está de acuerdo en que salga en la web, o cambiar esas fotos.
-- **Salón:** el vídeo dice que se encargan también del alquiler del salón. Hay que confirmar si el salón es suyo o alquilado, y si se puede hacer el Sabe3 en otro sitio.
-- **Condiciones del Sabe3:** precio orientativo, mínimo de invitados y antelación. No se han publicado porque no están confirmados.
-- **WhatsApp:** el formulario envía al 722 44 49 67, el único WhatsApp confirmado. Hay que confirmar si los Sabe3 usan ese número u otro.
-- **Fotos de pan:** las del catálogo parecen sacadas de internet (una lleva marca de agua). Hay que sustituirlas por fotos propias o confirmar que se pueden usar.
-- **Traducciones al catalán y al árabe:** hay que pedir que una persona nativa las revise.
-- **Redes:** TikTok @laperla_panaderia está comprobado. Falta confirmar cuál es el Instagram oficial de la pastelería: está enlazado @pastelerialaperlaelvendrell._, pero también existe @pastelerialaperlaelvendrell.
-- **Textos legales:** las páginas `/aviso-legal`, `/privacidad` y `/cookies` están hechas (textos en `src/legal.js`), pero faltan el nombre o razón social del titular, el NIF y un correo de contacto. Se rellenan en `business.legal`, dentro de `src/content.js`; mientras tanto aparece «[PENDIENTE]». Conviene que los revise un gestor o asesor antes de publicar.
-- **Reseñas:** la sección enlaza a la ficha real de Google (4,9 con 35 opiniones). Para destacar más reseñas, copia su texto en `business.reviews` y, si quieres que lleve a esa reseña concreta, pega su enlace de «Compartir» en `url`.
-- **Dominio**, logotipo en vector y corregir la descripción equivocada de la ficha de Google (la de la tienda de lencería).
+- **Obligatorio por ley:** nombre o razón social del titular, NIF y correo de contacto. Se rellenan en `business.legal` (`src/content.js`) y aparecen solos en las páginas legales. Conviene que un gestor revise los textos de `src/legal.js`.
+- **Música:** confirmar que se puede usar la canción. El crédito se pone en `business.music.credit`; para quitarla, deja `src: ''`.
+- **Confirmar:** WhatsApp para los Sabe3 (ahora el 722 44 49 67), si el salón es propio, cómo cuentan el séptimo día (`src/dates.js`), los nombres de los platos y cuál es el Instagram oficial de la pastelería.
+- **Traducciones** al catalán y al árabe: revisión por una persona nativa.
+
+## Fotos y privacidad
+
+`scripts/images.mjs` difumina los nombres de personas que se leen en carteles y tarjetas (lista `PRIVATE`). Si se añaden fotos de celebraciones, hay que revisar si aparecen nombres o caras.

@@ -1,3 +1,4 @@
+import { readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -21,7 +22,24 @@ function preloadFonts() {
   };
 }
 
+// Dirección pública de la web. Vercel la da sola al publicar (también con dominio propio);
+// fuera de Vercel se puede fijar con SITE_URL. Se usa en canónica, idiomas, imagen para
+// redes, datos para Google, sitemap y robots.
+const PLACEHOLDER = 'https://laperla-elvendrell.vercel.app';
+const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const SITE = host ? `https://${host.replace(/^https?:\/\//, '').replace(/\/+$/, '')}` : PLACEHOLDER;
+
+function siteUrl() {
+  return {
+    name: 'site-url',
+    transformIndexHtml: (html) => html.replaceAll(PLACEHOLDER, SITE),
+    closeBundle() {
+      for (const f of ['dist/sitemap.xml', 'dist/robots.txt']) writeFileSync(f, readFileSync(f, 'utf8').replaceAll(PLACEHOLDER, SITE));
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), preloadFonts()],
+  plugins: [react(), tailwindcss(), preloadFonts(), siteUrl()],
   build: { cssCodeSplit: false },
 });

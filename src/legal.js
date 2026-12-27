@@ -4,14 +4,17 @@
 import { business } from './content.js';
 
 const L = business.legal;
+const who = `${L.holder}${L.nif ? `, con NIF ${L.nif}` : ''}`;
+const mail = L.email ? `, correo electrónico ${L.email}` : '';
+const reach = L.email ? `escribiendo a ${L.email}` : `llamando al ${L.phone}`;
 
 export const legalPages = {
   'aviso-legal': {
     title: 'Aviso legal',
     sections: [
       ['Titular del sitio web', [
-        `En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que este sitio web pertenece a ${L.holder}, con NIF ${L.nif} y domicilio en ${L.address}.`,
-        `Contacto: teléfono ${L.phone}, correo electrónico ${L.email}.`,
+        `En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de que este sitio web pertenece a ${who}, con domicilio en ${L.address}.`,
+        `Contacto: teléfono ${L.phone}${mail}.`,
         ...(L.registry ? [L.registry] : []),
       ]],
       ['Objeto', [
@@ -36,7 +39,7 @@ export const legalPages = {
     title: 'Política de privacidad',
     sections: [
       ['Responsable del tratamiento', [
-        `${L.holder}, con NIF ${L.nif}, domicilio en ${L.address}, teléfono ${L.phone} y correo electrónico ${L.email}.`,
+        `${who}, con domicilio en ${L.address}, teléfono ${L.phone}${mail}.`,
       ]],
       ['Qué datos tratamos y para qué', [
         'Esta web no tiene formularios que envíen datos a nuestros servidores ni crea cuentas de usuario.',
@@ -55,7 +58,7 @@ export const legalPages = {
         'Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD, como el Marco de Privacidad de Datos UE-EE. UU.',
       ]],
       ['Tus derechos', [
-        `Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a ${L.email} o en la tienda, en ${L.address}.`,
+        `Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad ${reach} o en la tienda, en ${L.address}.`,
         'Si consideras que no hemos atendido correctamente tu solicitud, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).',
       ]],
     ],
@@ -68,7 +71,7 @@ export const legalPages = {
         'Las cookies son pequeños archivos que los sitios web guardan en tu navegador. Algunas son necesarias para que la web funcione y otras, como las de terceros, solo se pueden usar con tu consentimiento.',
       ]],
       ['Qué usa esta web', [
-        'Almacenamiento técnico propio: guardamos en tu navegador (localStorage) el idioma elegido y tu decisión sobre las cookies. Es necesario para recordar tus preferencias y no requiere consentimiento.',
+        'Almacenamiento técnico propio: guardamos en tu navegador (localStorage y sessionStorage) el idioma elegido, tu decisión sobre las cookies y, mientras dura la visita, lo que añades en «Monta tu Sabe3». Es necesario para recordar tus preferencias y no requiere consentimiento.',
         'Cookies de terceros de Google Maps: solo si las aceptas, cargamos el mapa de Google, que puede instalar sus propias cookies para funcionar, recordar preferencias y con otros fines descritos en la política de Google (policies.google.com/technologies/cookies).',
         'No usamos cookies de analítica ni de publicidad propias.',
       ]],

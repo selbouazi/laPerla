@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# PENDIENTE: cambiar el dominio cuando el cliente tenga el suyo
 Sitemap: https://laperla-elvendrell.vercel.app/sitemap.xml

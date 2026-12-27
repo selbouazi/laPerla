@@ -175,7 +175,7 @@ export function Footer({ tx }) {
         <div className="flex flex-col gap-2 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} La Perla · El Vendrell</p>
           <p>{tx.footer.privacy}</p>
-          {business.music?.src && <p>{tx.footer.music}: {business.music.credit}</p>}
+          {business.music?.credit && <p>{tx.footer.music}: {business.music.credit}</p>}
         </div>
       </div>
     </footer>

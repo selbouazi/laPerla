@@ -24,12 +24,37 @@ const EVENTS = {
   'ev-mesa': ['11.jpg'],
 };
 
+// Nombres de personas que se leen en carteles y tarjetas: se difuminan [x, y, ancho, alto] en proporción
+const PRIVATE = {
+  '6.jpg': [[0.245, 0.395, 0.145, 0.095], [0.725, 0.485, 0.095, 0.045], [0.725, 0.545, 0.075, 0.045]],
+  '7.jpg': [[0.725, 0.425, 0.095, 0.09]],
+  '9.jpg': [[0.875, 0.435, 0.085, 0.055]],
+  '10.jpg': [[0.59, 0.722, 0.25, 0.09]],
+  '11.jpg': [[0.535, 0.713, 0.075, 0.055], [0.785, 0.688, 0.09, 0.035], [0.115, 0.7, 0.09, 0.035]],
+};
+const loaded = {};
+async function load(file) {
+  if (loaded[file]) return loaded[file];
+  const src = `${EVENT}/${file}`;
+  const { width: W, height: H } = await sharp(src).metadata();
+  const patches = await Promise.all((PRIVATE[file] || []).map(async ([x, y, w, h]) => {
+    const box = { left: Math.round(x * W), top: Math.round(y * H), width: Math.round(w * W), height: Math.round(h * H) };
+    const f = Math.round(box.height * 0.16); // borde suave para que no se note el parche
+    const mask = Buffer.from(`<svg width="${box.width}" height="${box.height}"><defs><filter id="b"><feGaussianBlur stdDeviation="${f / 2}"/></filter></defs><rect x="${f}" y="${f}" width="${box.width - 2 * f}" height="${box.height - 2 * f}" rx="${f}" fill="#fff" filter="url(#b)"/></svg>`);
+    const blurred = await sharp(src).extract(box).blur(box.height * 0.22).ensureAlpha().toBuffer();
+    const input = await sharp(blurred).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+    return { input, left: box.left, top: box.top };
+  }));
+  loaded[file] = await sharp(src).composite(patches).png().toBuffer();
+  return loaded[file];
+}
+
 const CATALOG = 'source/catalogo';
 const PICKS = {
   // pastelería 13 €/kg y 18 €/kg
   'pas-1': 'pas_p07_2', 'pas-2': 'pas_p05_6', 'pas-3': 'pas_p03_2', 'pas-4': 'pas_p05_2',
   'pre-1': 'pas_p09_4', 'pre-2': 'pas_p09_3',
-  // panadería (PENDIENTE: verificar que las fotos de pan son propias)
+  // panadería: sin usar en la web hasta confirmar que son fotos propias
   'pan-1': 'pan_p02_4', 'pan-2': 'pan_p03_4', 'pan-3': 'pan_p03_5',
   // catering del catálogo que se mantienen en la galería
   'plato-1': 'cat_p09_6', 'plato-2': 'cat_p09_2',
@@ -56,12 +81,12 @@ async function write(input, name, widths, region) {
 }
 
 for (const [name, [file, region]] of Object.entries(EVENTS)) {
-  await write(`${EVENT}/${file}`, name, [400, 800, 1200], region);
+  await write(await load(file), name, [400, 800, 1200], region);
 }
 for (const [name, file] of Object.entries(PICKS)) {
   await write(`${CATALOG}/${file}.png`, name, /^(cat|sal|plato)-/.test(name) ? [400, 800, 1200] : [400, 800]);
 }
 
 // Imagen para redes (Open Graph) 1200x630
-await sharp(`${EVENT}/7.jpg`).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 78 }).toFile('public/og.jpg');
+await sharp(await load('7.jpg')).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 78 }).toFile('public/og.jpg');
 console.log('ok', Object.keys(EVENTS).length + Object.keys(PICKS).length, 'imágenes');
