@@ -13,7 +13,7 @@ export default function SeventhDay({ lang, tx }) {
   const day = /^2\d{3}-/.test(born) ? seventhDay(born) : '';
 
   return (
-    <Reveal className="mx-auto mt-20 max-w-3xl rounded-[2.5rem] border border-cream/25 bg-ink/45 p-6 text-center backdrop-blur-sm sm:p-10">
+    <Reveal className="mx-auto mt-12 max-w-3xl rounded-[2.5rem] border border-cream/25 bg-ink/45 p-6 text-center backdrop-blur-sm sm:p-10">
       <label htmlFor={id} className="block font-display text-3xl font-medium leading-tight sm:text-4xl">{t.ask}</label>
       <input
         id={id} type="date" value={born} min="2020-01-01" max="2099-12-31" onChange={(e) => setBorn(e.target.value)}

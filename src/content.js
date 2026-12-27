@@ -105,8 +105,8 @@ export const t = {
     music: { on: 'Poner música', off: 'Quitar música', label: 'Música' },
     manifesto: {
       eyebrow: 'El Sabe3',
-      text: 'Al séptimo día, la familia se reúne para dar la bienvenida al bebé y celebrar su nombre. Es un día que no se repite. Por eso lo preparamos entero: el salón, la decoración, las mesas y la comida, con el sabor de casa.',
-      quote: 'Recuerda: no celebramos un día cualquiera.',
+      title: '¿Cuándo es tu Sabe3?',
+      text: 'Se celebra al séptimo día del nacimiento. Dinos qué día nació y te decimos la fecha.',
     },
     seventh: {
       ask: '¿Qué día nació tu bebé?', result: 'El séptimo día es', cta: 'Pedir presupuesto para ese día',
@@ -283,8 +283,8 @@ export const t = {
     music: { on: 'Posa música', off: 'Treu la música', label: 'Música' },
     manifesto: {
       eyebrow: 'El Sabe3',
-      text: 'Al setè dia, la família es reuneix per donar la benvinguda al nadó i celebrar el seu nom. És un dia que no es repeteix. Per això el preparem sencer: la sala, la decoració, les taules i el menjar, amb el gust de casa.',
-      quote: 'Recorda: no celebrem un dia qualsevol.',
+      title: 'Quan és el teu Sabe3?',
+      text: 'Se celebra al setè dia del naixement. Digues-nos quin dia va néixer i et direm la data.',
     },
     seventh: {
       ask: 'Quin dia va néixer el teu nadó?', result: 'El setè dia és', cta: 'Demana pressupost per a aquell dia',
@@ -461,8 +461,8 @@ export const t = {
     music: { on: 'شغّل الموسيقى', off: 'أوقف الموسيقى', label: 'الموسيقى' },
     manifesto: {
       eyebrow: 'السبوع',
-      text: 'في اليوم السابع تجتمع العائلة لاستقبال المولود والاحتفال باسمه. إنه يوم لا يتكرر، ولذلك نحضّره كاملًا: القاعة والديكور والموائد والطعام، بنكهة البيت.',
-      quote: 'تذكّر: نحن لا نحتفل بيوم عادي.',
+      title: 'متى يكون السبوع؟',
+      text: 'يُحتفل به في اليوم السابع بعد الولادة. أخبرنا بيوم الميلاد ونخبرك بالتاريخ.',
     },
     seventh: {
       ask: 'متى وُلد مولودك؟', result: 'اليوم السابع هو', cta: 'اطلب عرض سعر لهذا اليوم',
